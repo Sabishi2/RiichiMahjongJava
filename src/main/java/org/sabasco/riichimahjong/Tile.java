@@ -4,25 +4,51 @@
  */
 package org.sabasco.riichimahjong;
 
+import java.util.Arrays;
+import java.util.List;
+
 import lombok.Getter;
 
-public abstract class Tile {
+public class Tile {
 
     @Getter
     private final SUITS suit;
+    private final TileValueType value;
 
-    abstract boolean isHonor();
-
-    public Tile(SUITS suit) {
+    public Tile(SUITS suit, TileValueType value) {
         this.suit = suit;
+        this.value = value;
     }
 
     public enum SUITS {
-        PIN,
-        SOU,
-        MAN,
-        WIND,
-        DRAGON
+        MAN("Man"),
+        PIN("Pin"),
+        SOU("Sou"),
+        WIND("Wind"),
+        DRAGON("Dragon");
+
+        @Getter
+        public final String label;
+
+        private SUITS(String label) {
+            this.label = label;
+        }
+
+    }
+
+    public static List<TileValueType> getEnumValuesBySuit(SUITS suit) {
+        return Arrays.asList(
+            switch(suit) {
+                case WIND -> WINDS.values();
+                case DRAGON -> DRAGONS.values();
+                default -> NUMBERS.values();
+            }
+        );
+    }
+
+    @Override
+    public String toString() {
+        return "Suit: " + this.suit.getLabel() + " - Value: " + this.value.getLabel();
     }
 
 }
