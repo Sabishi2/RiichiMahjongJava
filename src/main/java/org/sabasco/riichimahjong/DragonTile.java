@@ -5,21 +5,26 @@
 
 package org.sabasco.riichimahjong;
 
-/**
- *
- * @author veham
- */
-public class DragonTile implements Tile {
+import lombok.Getter;
 
-    
+public class DragonTile extends Tile {
+
+    @Getter
+    private final DRAGONS dragon;
 
     @Override
     public boolean isHonor() { return true; }
 
-    @Override
-    public Suits getSuit() {
-        return Suits.DRAGON;
+
+    public DragonTile(SUITS suit, DRAGONS dragon) {
+        super(suit);
+        this.dragon = dragon;
     }
 
+    public enum DRAGONS {
+        GREEN,
+        WHITE,
+        RED
+    }
 
 }

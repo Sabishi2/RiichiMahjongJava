@@ -5,21 +5,22 @@
 
 package org.sabasco.riichimahjong;
 
-/**
- *
- * @author veham
- */
-public class WindTile implements Tile {
+import lombok.Getter;
+
+public class WindTile extends Tile {
+
+    @Getter
+    private final WINDS wind;
 
     @Override
     public boolean isHonor() { return true; }
 
-    @Override
-    public Suits getSuit() {
-        return Suits.WIND;
+    public WindTile(SUITS suit, WINDS wind) {
+        super(suit);
+        this.wind = wind;
     }
 
-    enum Winds {
+    public enum WINDS {
         EAST,
         SOUTH,
         WEST,

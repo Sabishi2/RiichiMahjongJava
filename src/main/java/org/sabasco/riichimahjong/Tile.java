@@ -4,10 +4,25 @@
  */
 package org.sabasco.riichimahjong;
 
-public interface Tile {
+import lombok.Getter;
 
-    boolean isHonor();
+public abstract class Tile {
 
-    Suits getSuit();
+    @Getter
+    private final SUITS suit;
+
+    abstract boolean isHonor();
+
+    public Tile(SUITS suit) {
+        this.suit = suit;
+    }
+
+    public enum SUITS {
+        PIN,
+        SOU,
+        MAN,
+        WIND,
+        DRAGON
+    }
 
 }
