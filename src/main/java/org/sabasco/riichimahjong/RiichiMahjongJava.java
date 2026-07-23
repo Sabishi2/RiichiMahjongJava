@@ -6,6 +6,6 @@ package org.sabasco.riichimahjong;
 public class RiichiMahjongJava {
 
     public static void main(String[] args) {
-        Wall test = new Wall();
+        Wall test = new Wall(true);
     }
 }

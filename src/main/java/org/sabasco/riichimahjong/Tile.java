@@ -46,6 +46,23 @@ public class Tile {
         );
     }
 
+    public static List<TileValueType> getEnumValuesBySuit(SUITS suit, boolean sanma) {
+        if(!sanma) {
+            return getEnumValuesBySuit(suit);    
+        }
+        
+        TileValueType manArray[] = {NUMBERS.ONE, NUMBERS.NINE };
+        return Arrays.asList(
+            switch(suit) {
+                case WIND -> WINDS.values();
+                case DRAGON -> DRAGONS.values();
+                case MAN -> manArray;
+                default -> NUMBERS.values();
+            }
+        );
+
+    }
+
     @Override
     public String toString() {
         return "Suit: " + this.suit.getLabel() + " - Value: " + this.value.getLabel();

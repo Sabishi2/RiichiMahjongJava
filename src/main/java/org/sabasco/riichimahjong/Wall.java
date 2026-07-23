@@ -17,28 +17,34 @@ import org.sabasco.riichimahjong.Tile.SUITS;
 public class Wall {
 
 
-    private List<Tile> tiles;
+    private List<Tile> wallTiles;
 
-    public Wall() {
-        this.tiles = generateRoundTiles();
+    public Wall(boolean sanma) {
+        this.wallTiles = generateRoundTiles(sanma);
     }
 
-    private List<Tile> generateRoundTiles() {
+    private List<Tile> generateRoundTiles(boolean sanma) {
 
-        List<Tile> tiless = new ArrayList<>(); 
+        List<Tile> tiles = new ArrayList<>(); 
 
         for(SUITS suit : SUITS.values()) {
-            List<TileValueType> enumValues = Tile.getEnumValuesBySuit(suit);
+            List<TileValueType> enumValues = Tile.getEnumValuesBySuit(suit, sanma);
             for(TileValueType value : enumValues) {
                 for(int j = 0; j < 4; j++) {
-                    Tile lol = new Tile(suit, value);
-                    tiless.add( lol );
-                    System.out.println( lol.toString() );
+                    Tile newTile = new Tile(suit, value);
+                    tiles.add( newTile );
                 }
             }
         }
 
-        return tiless;
+        //Collections.shuffle(tiles);
+
+        tiles.forEach(tile -> {
+            System.out.println( tile.toString() );
+        });
+        
+
+        return tiles;
     }
 
 
