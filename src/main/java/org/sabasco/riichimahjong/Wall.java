@@ -6,6 +6,7 @@
 package org.sabasco.riichimahjong;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import org.sabasco.riichimahjong.Tile.SUITS;
@@ -16,12 +17,42 @@ import org.sabasco.riichimahjong.Tile.SUITS;
  */
 public class Wall {
 
-
-    private List<Tile> wallTiles;
+    private List<Tile> liveWallTiles;
+    private List<Tile> deadWallTiles;
+    private List<Tile> doraTiles;
+    private List<Tile> uraDoraTiles;
+    private List<Tile> kanDrawTiles;
 
     public Wall(boolean sanma) {
-        this.wallTiles = generateRoundTiles(sanma);
+        this.liveWallTiles = generateRoundTiles(sanma);
+
+        this.deadWallTiles = popSublistFromEnd(liveWallTiles, 14);
+        this.kanDrawTiles = popSublistFromEnd(deadWallTiles, sanma ? 8 : 4);
+        this.doraTiles = new ArrayList<>();
+        this.uraDoraTiles = new ArrayList<>();
+
+
+        this.flipDora();
+
     }
+
+    public Tile drawTile() {
+        return this.liveWallTiles.removeFirst();
+    }
+
+    // Used for Kita in sanma as well
+    public Tile drawKanTile() {
+
+        deadWallTiles.addFirst(this.liveWallTiles.removeLast());
+        return this.kanDrawTiles.removeLast();
+        
+    }
+
+    public final void flipDora() {
+        this.doraTiles.add(this.deadWallTiles.removeLast());
+        this.uraDoraTiles.add(this.deadWallTiles.removeLast());
+    }
+
 
     private List<Tile> generateRoundTiles(boolean sanma) {
 
@@ -37,15 +68,29 @@ public class Wall {
             }
         }
 
-        //Collections.shuffle(tiles);
-
-        tiles.forEach(tile -> {
-            System.out.println( tile.toString() );
-        });
+        Collections.shuffle(tiles);
         
-
         return tiles;
     }
 
+    private <T> List<T> popSublistFromEnd(List<T> list, int amount) {
+        return popSublist(list, list.size()-amount, list.size());
+    }
 
+    private <T> List<T> popSublist(List<T> list, int fromIndex, int toIndex) {
+        List<T> newList = new ArrayList<>(list.subList(fromIndex, toIndex));
+        list.removeAll(newList);
+        return newList;
+    }  
+
+
+    @Override
+    public String toString() {
+        
+        return "Live Wall: " + this.liveWallTiles.toString() + " - Length: " + this.liveWallTiles.size() +  
+            "\nDead Wall: " + this.deadWallTiles.toString() + " - Length: " + this.deadWallTiles.size() +
+            "\nDora Tiles: " + this.doraTiles.toString() + " - Length: " + this.doraTiles.size() +
+            "\nUradora Tiles: " + this.uraDoraTiles.toString() + " - Length: " + this.uraDoraTiles.size() +
+            "\nKan Draw Tiles: " + this.kanDrawTiles.toString() + " - Length: " + this.kanDrawTiles.size();
+    }
 }

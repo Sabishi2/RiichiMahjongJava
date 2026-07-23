@@ -7,5 +7,9 @@ public class RiichiMahjongJava {
 
     public static void main(String[] args) {
         Wall test = new Wall(true);
+        test.drawKanTile();
+        test.flipDora();
+
+        System.out.println(test);
     }
 }
