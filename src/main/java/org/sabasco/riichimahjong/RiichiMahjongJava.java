@@ -6,10 +6,7 @@ package org.sabasco.riichimahjong;
 public class RiichiMahjongJava {
 
     public static void main(String[] args) {
-        Wall test = new Wall(true);
-        test.drawKanTile();
-        test.flipDora();
+        Game game = new Game(true, 25000);
 
-        System.out.println(test);
     }
 }
