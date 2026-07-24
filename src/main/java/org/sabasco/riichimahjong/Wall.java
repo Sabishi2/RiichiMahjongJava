@@ -53,6 +53,10 @@ public class Wall {
         this.uraDoraTiles.add(this.deadWallTiles.removeLast());
     }
 
+    public List<Tile> drawRoundStartTiles() {
+        return popSublistFromStart(this.liveWallTiles, 13);
+    }
+
 
     private List<Tile> generateRoundTiles(boolean sanma) {
 
@@ -71,6 +75,11 @@ public class Wall {
         Collections.shuffle(tiles);
         
         return tiles;
+    }
+
+
+    private <T> List<T> popSublistFromStart(List<T> list, int amount) {
+        return popSublist(list, 0, amount);
     }
 
     private <T> List<T> popSublistFromEnd(List<T> list, int amount) {

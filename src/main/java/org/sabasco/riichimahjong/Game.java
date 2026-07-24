@@ -26,7 +26,6 @@ public class Game {
         }
 
         this.players = tempWinds.stream().map(wind -> new Player(wind, startingPoints)).toList();
-        System.out.println(players);
 
     }
 
