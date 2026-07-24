@@ -14,8 +14,13 @@ import java.util.List;
 public class Deck {
 
     private List<Tile> tiles;
+    private Tile drawnTile;
 
     public Deck(List<Tile> tiles) {
         this.tiles = tiles;
+    }
+
+    public boolean inTenpai() {
+
     }
 }
