@@ -11,6 +11,10 @@ package org.sabasco.riichimahjong;
  */
 public abstract class Set implements DeckFragment {
 
+    private int fuAmount;
+
+    public abstract boolean isOpen(); 
+
     @Override
     public boolean isASet() {
         return true;
