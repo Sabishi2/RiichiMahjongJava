@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
@@ -37,4 +36,10 @@ public class Pair implements DeckFragment {
     public Pair(List<Tile> tiles) {
         this.tiles = tiles;
     }
+
+    @Override
+    public String toString() {
+        return "Fragment type: " + this.getFragmentType() + " Tiles: " + this.getTiles() + "\n";
+    }
+
 }

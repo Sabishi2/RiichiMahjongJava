@@ -15,8 +15,6 @@ import org.sabasco.riichimahjong.Tile;
  */
 public class Kong extends Pung {
 
-    
-
     @Override
     public int calculateFu() {
         return 4*super.calculateFu();

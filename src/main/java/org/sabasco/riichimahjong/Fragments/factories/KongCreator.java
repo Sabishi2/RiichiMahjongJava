@@ -7,7 +7,8 @@ package org.sabasco.riichimahjong.Fragments.factories;
 
 import java.util.List;
 
-import org.sabasco.riichimahjong.Set;
+import org.sabasco.riichimahjong.Fragments.*;
+import org.sabasco.riichimahjong.Tile;
 
 /**
  *
@@ -18,7 +19,7 @@ public class KongCreator extends SetCreator {
     @Override
     public Set create(List<Tile> tiles, boolean locked, boolean open) {
         Set kong = new Kong(tiles, locked, open);
-        kong.setFuAmount(calculateFu());
+        kong.setFuAmount(kong.calculateFu());
         return kong;
     }
 }

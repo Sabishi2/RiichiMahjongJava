@@ -2,7 +2,6 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
 package org.sabasco.riichimahjong;
 
 import java.util.ArrayList;
@@ -30,7 +29,6 @@ public class Wall {
         this.doraTiles = new ArrayList<>();
         this.uraDoraTiles = new ArrayList<>();
 
-
         this.flipDora();
 
     }
@@ -44,7 +42,7 @@ public class Wall {
 
         deadWallTiles.addFirst(this.liveWallTiles.removeLast());
         return this.kanDrawTiles.removeLast();
-        
+
     }
 
     public final void flipDora() {
@@ -56,49 +54,47 @@ public class Wall {
         return popSublistFromStart(this.liveWallTiles, 13);
     }
 
-
     private List<Tile> generateRoundTiles(boolean sanma) {
 
-        List<Tile> tiles = new ArrayList<>(); 
+        List<Tile> tiles = new ArrayList<>();
 
-        for(SUITS suit : SUITS.values()) {
+        int curId = 0;
+        for (SUITS suit : SUITS.values()) {
             List<TileValueType> enumValues = Tile.getEnumValuesBySuit(suit, sanma);
-            for(TileValueType value : enumValues) {
-                for(int j = 0; j < 4; j++) {
-                    Tile newTile = new Tile(suit, value);
-                    tiles.add( newTile );
+            for (TileValueType value : enumValues) {
+                for (int j = 0; j < 4; j++) {
+                    Tile newTile = new Tile(suit, value, curId);
+                    curId++;
+                    tiles.add(newTile);
                 }
             }
         }
 
         //Collections.shuffle(tiles);
-        
         return tiles;
     }
-
 
     private <T> List<T> popSublistFromStart(List<T> list, int amount) {
         return popSublist(list, 0, amount);
     }
 
     private <T> List<T> popSublistFromEnd(List<T> list, int amount) {
-        return popSublist(list, list.size()-amount, list.size());
+        return popSublist(list, list.size() - amount, list.size());
     }
 
     private <T> List<T> popSublist(List<T> list, int fromIndex, int toIndex) {
         List<T> newList = new ArrayList<>(list.subList(fromIndex, toIndex));
         list.removeAll(newList);
         return newList;
-    }  
-
+    }
 
     @Override
     public String toString() {
-        
-        return "Live Wall: " + this.liveWallTiles.toString() + " - Length: " + this.liveWallTiles.size() +  
-            "\nDead Wall: " + this.deadWallTiles.toString() + " - Length: " + this.deadWallTiles.size() +
-            "\nDora Tiles: " + this.doraTiles.toString() + " - Length: " + this.doraTiles.size() +
-            "\nUradora Tiles: " + this.uraDoraTiles.toString() + " - Length: " + this.uraDoraTiles.size() +
-            "\nKan Draw Tiles: " + this.kanDrawTiles.toString() + " - Length: " + this.kanDrawTiles.size();
+
+        return "Live Wall: " + this.liveWallTiles.toString() + " - Length: " + this.liveWallTiles.size()
+                + "\nDead Wall: " + this.deadWallTiles.toString() + " - Length: " + this.deadWallTiles.size()
+                + "\nDora Tiles: " + this.doraTiles.toString() + " - Length: " + this.doraTiles.size()
+                + "\nUradora Tiles: " + this.uraDoraTiles.toString() + " - Length: " + this.uraDoraTiles.size()
+                + "\nKan Draw Tiles: " + this.kanDrawTiles.toString() + " - Length: " + this.kanDrawTiles.size();
     }
 }

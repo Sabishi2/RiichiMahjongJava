@@ -2,12 +2,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-
-package org.sabasco.riichimahjong;
+package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
 
-import org.sabasco.riichimahjong.Fragments.DeckFragment;
+import org.sabasco.riichimahjong.Tile;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -20,8 +19,8 @@ public abstract class Set implements DeckFragment {
 
     @Getter
     protected List<Tile> tiles;
-    
-    @Setter 
+
+    @Setter
     @Getter
     private int fuAmount;
 
@@ -34,7 +33,7 @@ public abstract class Set implements DeckFragment {
     public boolean getLocked() {
         return this.locked;
     }
-    
+
     public boolean isOpen() {
         return this.open;
     }
@@ -49,4 +48,10 @@ public abstract class Set implements DeckFragment {
         this.locked = locked;
         this.open = open;
     }
+
+    @Override
+    public String toString() {
+        return "Fragment type: " + this.getFragmentType() + " Locked: " + this.getLocked() + " Open: " + this.isOpen() + " Tiles: " + this.getTiles() + "\n";
+    }
+
 }

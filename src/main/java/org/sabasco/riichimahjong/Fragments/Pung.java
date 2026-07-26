@@ -7,7 +7,6 @@ package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
 
-import org.sabasco.riichimahjong.Set;
 import org.sabasco.riichimahjong.Tile;
 
 /**
