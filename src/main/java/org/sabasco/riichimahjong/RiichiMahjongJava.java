@@ -3,10 +3,14 @@
  */
 package org.sabasco.riichimahjong;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
-import org.sabasco.riichimahjong.DeckFragment.FRAGMENT_TYPES;
+import org.sabasco.riichimahjong.Fragments.DeckFragment;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_TYPES;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_VALIDITY;
 
 public class RiichiMahjongJava {
 
@@ -15,9 +19,9 @@ public class RiichiMahjongJava {
         List<FRAGMENT_TYPES> types = Arrays.asList(FRAGMENT_TYPES.values());
         Wall lolWall = new Wall(false);
         List<Tile> deck = lolWall.drawRoundStartTiles();
-        Tile[] tiles = {deck.get(12), deck.get(0), deck.get(8) };
-        System.out.println(Arrays.asList(tiles));
+        List<Tile> tiles = new ArrayList<>();
 
-        DeckFragment.areTilesValidForFragmentTypesOf(types, tiles);
+        Map<FRAGMENT_TYPES, FRAGMENT_VALIDITY> map = DeckFragment.areTilesValidForFragmentTypesOf(types, tiles);
+        System.out.println(map);
     }
 }

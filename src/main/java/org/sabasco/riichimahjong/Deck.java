@@ -5,7 +5,19 @@
 
 package org.sabasco.riichimahjong;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+import org.sabasco.riichimahjong.Fragments.DeckFragment;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_TYPES;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_VALIDITY;
+import org.sabasco.riichimahjong.Fragments.Pair;
+import org.sabasco.riichimahjong.Fragments.factories.ChowCreator;
+import org.sabasco.riichimahjong.Fragments.factories.KongCreator;
+import org.sabasco.riichimahjong.Fragments.factories.PungCreator;
+import org.sabasco.riichimahjong.Tile.SUITS;
 
 /**
  *
@@ -18,6 +30,54 @@ public class Deck {
 
     public Deck(List<Tile> tiles) {
         this.tiles = tiles;
+    }
+
+    private Map<SUITS, List<Tile>> getTilesMappedBySuit() {
+        return this.tiles.stream().collect(Collectors.groupingBy(Tile::getSuit));
+    }   
+
+    private void tenpai_update() {
+        
+    }
+    
+
+    private List<DeckFragment> divideTilesIntoFragments(List<Tile> selectedTiles, List<Tile> tiles, List<FRAGMENT_TYPES> typesToCheck) {
+
+        List<DeckFragment> returnValue = new ArrayList<>();
+
+        for( int i = 0; i < tiles.size(); i++ ) {
+            List<Tile> tempList = new ArrayList<>();
+            tempList.addAll(selectedTiles);
+            tempList.add(tiles.get(i));
+        
+            Map<FRAGMENT_TYPES, FRAGMENT_VALIDITY> validityMap = DeckFragment.areTilesValidForFragmentTypesOf(typesToCheck, tempList);
+
+            List<FRAGMENT_TYPES> nextTypesToCheck = new ArrayList<>();
+            for(Map.Entry<FRAGMENT_TYPES, FRAGMENT_VALIDITY> entry : validityMap.entrySet()) {
+                if(entry.getValue() == FRAGMENT_VALIDITY.VALID) {
+                    returnValue.add( generateFragmentOfType(tempList, entry.getKey(), false, false) );
+                }
+
+                if(entry.getValue() == FRAGMENT_VALIDITY.UNFINISHED) {
+                    nextTypesToCheck.add(entry.getKey());
+                }
+
+            }
+            if(i+1 != tiles.size())
+                returnValue.addAll( divideTilesIntoFragments(tempList, tiles.subList(i+1, tiles.size()), nextTypesToCheck) );
+
+        }
+
+        return returnValue;
+    }
+
+    private DeckFragment generateFragmentOfType(List<Tile> tiles, FRAGMENT_TYPES type, boolean locked, boolean open) {
+        return switch(type) {
+            case PAIR -> new Pair(tiles);
+            case CHOW -> new ChowCreator().create(tiles, locked, open);
+            case PUNG -> new PungCreator().create(tiles, locked, open);
+            case KONG -> new KongCreator().create(tiles, locked, open);
+        };
     }
 
 }

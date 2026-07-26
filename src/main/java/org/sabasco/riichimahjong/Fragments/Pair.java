@@ -3,15 +3,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package org.sabasco.riichimahjong;
+package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
+
+import org.sabasco.riichimahjong.Tile;
+
+import lombok.Getter;
 
 /**
  *
  * @author veham
  */
 public class Pair implements DeckFragment {
+
+    @Getter
+    List<Tile> tiles;
 
     @Override
     public FRAGMENT_TYPES getFragmentType() {
@@ -25,5 +32,9 @@ public class Pair implements DeckFragment {
 
     public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
         return DeckFragment.tilesMatch(tiles, 2);
+    }
+
+    public Pair(List<Tile> tiles) {
+        this.tiles = tiles;
     }
 }

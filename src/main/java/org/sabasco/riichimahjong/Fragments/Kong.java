@@ -3,9 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package org.sabasco.riichimahjong;
+package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
+
+import org.sabasco.riichimahjong.Tile;
 
 /**
  *
@@ -13,18 +15,10 @@ import java.util.List;
  */
 public class Kong extends Pung {
 
-     class KongCreator extends SetCreator {
-
-        @Override
-        public Set create(List<Tile> tiles, boolean locked, boolean open) {
-            Set kong = new Kong(tiles, locked, open);
-            kong.setFuAmount(calculateFu());
-            return kong;
-        }
-    }
+    
 
     @Override
-    protected int calculateFu() {
+    public int calculateFu() {
         return 4*super.calculateFu();
     }
 

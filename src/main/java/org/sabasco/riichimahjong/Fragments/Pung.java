@@ -3,9 +3,12 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package org.sabasco.riichimahjong;
+package org.sabasco.riichimahjong.Fragments;
 
 import java.util.List;
+
+import org.sabasco.riichimahjong.Set;
+import org.sabasco.riichimahjong.Tile;
 
 /**
  *
@@ -13,18 +16,8 @@ import java.util.List;
  */
 public class Pung extends Set {
 
-    class PungCreator extends SetCreator {
-
-        @Override
-        public Set create(List<Tile> tiles, boolean locked, boolean open) {
-            Set pung = new Pung(tiles, locked, open);
-            pung.setFuAmount(calculateFu());
-            return pung;
-        }
-    }
-
     @Override
-    protected int calculateFu() {
+    public int calculateFu() {
 
         Tile tile = this.getTiles().get(0);
         int multiplier = 1;

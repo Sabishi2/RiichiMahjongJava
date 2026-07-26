@@ -7,6 +7,8 @@ package org.sabasco.riichimahjong;
 
 import java.util.List;
 
+import org.sabasco.riichimahjong.Fragments.DeckFragment;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -15,10 +17,6 @@ import lombok.Setter;
  * @author veham
  */
 public abstract class Set implements DeckFragment {
-
-    abstract class SetCreator {
-        public abstract Set create(List<Tile> tiles, boolean locked, boolean open);
-    }
 
     @Getter
     protected List<Tile> tiles;
@@ -31,7 +29,7 @@ public abstract class Set implements DeckFragment {
     protected boolean locked;
     protected boolean open;
 
-    protected abstract int calculateFu();
+    public abstract int calculateFu();
 
     public boolean getLocked() {
         return this.locked;

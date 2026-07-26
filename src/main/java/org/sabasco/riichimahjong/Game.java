@@ -24,7 +24,6 @@ public class Game {
         if(sanma) {
             tempWinds.remove(WINDS.NORTH);
         }
-        System.out.println("bullshit");
         this.players = tempWinds.stream().map(wind -> new Player(wind, startingPoints)).toList();
 
     }

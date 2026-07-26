@@ -3,10 +3,14 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
 
-package org.sabasco.riichimahjong;
+package org.sabasco.riichimahjong.Fragments;
 
 import java.util.Comparator;
 import java.util.List;
+
+import org.sabasco.riichimahjong.Set;
+import org.sabasco.riichimahjong.Tile;
+
 
 /**
  *
@@ -15,23 +19,13 @@ import java.util.List;
 
 public class Chow extends Set {
 
-    class ChowCreator extends SetCreator {
-
-        @Override
-        public Set create(List<Tile> tiles, boolean locked, boolean open) {
-            Set chow = new Chow(tiles, locked, open);
-            chow.setFuAmount(chow.calculateFu());
-            return chow;
-        }
-    }
-
     @Override
     public FRAGMENT_TYPES getFragmentType() {
         return FRAGMENT_TYPES.CHOW;
     }
 
     @Override
-    protected int calculateFu() {
+    public int calculateFu() {
         return 0;
     }
 
@@ -46,8 +40,11 @@ public class Chow extends Set {
         if(!tiles.stream().allMatch(tile -> tile.getSuit().equals(tiles.get(0).getSuit()))) {
             return FRAGMENT_VALIDITY.INVALID;
         }
-        if(tiles.size() > 3 || tiles.size() < 1) {
+        if(tiles.size() > 3) {
             return FRAGMENT_VALIDITY.INVALID;
+        }
+        if(tiles.size() < 1) {
+            return FRAGMENT_VALIDITY.UNFINISHED;
         }
 
         
