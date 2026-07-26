@@ -8,20 +8,35 @@ package org.sabasco.riichimahjong;
 import lombok.Getter;
 
 public enum DRAGONS implements TileValueType {
-    GREEN("Green"),
-    WHITE("White"),
-    RED("Red");
+    GREEN("Green", 0),
+    WHITE("White", 1),
+    RED("Red", 2);
 
     @Override
     public boolean isHonor() {
         return true;
     }
 
+    @Override
+    public boolean isTerminalOrHonor() {
+        return true;
+    }
+
+    @Override
+    public boolean isNumber() {
+        return false;
+    }
+
     @Getter
     public final String label;
 
-    DRAGONS(String label) {
+    @Getter
+    public final int numberValue;
+
+
+    DRAGONS(String label, int numberValue) {
         this.label = label;
+        this.numberValue = numberValue;
     }
 
 }

@@ -5,6 +5,8 @@
 
 package org.sabasco.riichimahjong;
 
+import java.util.List;
+
 /**
  *
  * @author veham
@@ -19,5 +21,9 @@ public class Pair implements DeckFragment {
     @Override
     public boolean isASet() {
         return false;
+    }
+
+    public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
+        return DeckFragment.tilesMatch(tiles, 2);
     }
 }

@@ -8,6 +8,9 @@ package org.sabasco.riichimahjong;
 public interface TileValueType {
 
     public String getLabel();
+    public int getNumberValue();
     public boolean isHonor();
+    public boolean isTerminalOrHonor(); 
+    public boolean isNumber();
 
 }

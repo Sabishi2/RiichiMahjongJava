@@ -6,7 +6,6 @@
 package org.sabasco.riichimahjong;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import org.sabasco.riichimahjong.Tile.SUITS;
@@ -72,7 +71,7 @@ public class Wall {
             }
         }
 
-        Collections.shuffle(tiles);
+        //Collections.shuffle(tiles);
         
         return tiles;
     }

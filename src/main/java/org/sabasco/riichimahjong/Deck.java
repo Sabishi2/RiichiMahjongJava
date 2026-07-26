@@ -20,7 +20,4 @@ public class Deck {
         this.tiles = tiles;
     }
 
-    public boolean inTenpai() {
-
-    }
 }

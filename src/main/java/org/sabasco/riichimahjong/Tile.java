@@ -9,10 +9,12 @@ import java.util.List;
 
 import lombok.Getter;
 
-public class Tile {
+public class Tile implements Comparable<Tile> {
 
     @Getter
     private final SUITS suit;
+
+    @Getter
     private final TileValueType value;
 
     public Tile(SUITS suit, TileValueType value) {
@@ -61,6 +63,15 @@ public class Tile {
             }
         );
 
+    }
+    
+    @Override
+    public int compareTo(Tile other) {
+        if(other == null) {
+            throw new NullPointerException("Cannot compare with null");
+        }
+
+        return Integer.compare(this.getValue().getNumberValue(), other.getValue().getNumberValue()); 
     }
 
     @Override

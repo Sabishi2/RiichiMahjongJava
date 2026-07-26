@@ -27,9 +27,21 @@ public enum NUMBERS implements TileValueType {
         return false;
     }
 
+    @Override
+    public boolean isTerminalOrHonor() {
+        return isTerminal();
+    }
+
+    @Override
+    public boolean isNumber() {
+        return true;
+    }
+
     @Getter
     public final String label;
-    public final Integer numberValue;
+
+    @Getter
+    public final int numberValue;
 
     NUMBERS(Integer numberValue) {
         this.label = numberValue.toString();
