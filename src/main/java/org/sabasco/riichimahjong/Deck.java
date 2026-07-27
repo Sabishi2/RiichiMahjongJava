@@ -32,7 +32,7 @@ public class Deck {
         this.tiles = tiles;
     }
 
-    private Map<SUITS, List<Tile>> getTilesMappedBySuit() {
+    public Map<SUITS, List<Tile>> getTilesMappedBySuit() {
         return this.tiles.stream().collect(Collectors.groupingBy(Tile::getSuit));
     }
 

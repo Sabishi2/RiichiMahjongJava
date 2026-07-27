@@ -15,7 +15,7 @@ public class RiichiMahjongJava {
         Game game = new Game(true, 25000);
         List<FRAGMENT_TYPES> types = Arrays.asList(FRAGMENT_TYPES.values());
         Wall lolWall = new Wall(false);
-        List<Tile> tiles = lolWall.drawRoundStartTiles();
+        List<Tile> tiles = lolWall.drawAmount(100);
         List<Tile> tempTiles = new ArrayList<>();
         tempTiles.add(tiles.get(0));
         tempTiles.add(tiles.get(12));
@@ -24,7 +24,9 @@ public class RiichiMahjongJava {
         tempTiles.add(tiles.get(6));
         tempTiles.add(tiles.get(9));
 
-        Deck deck = new Deck(tempTiles);
+        Deck deck = new Deck(tiles);
+        System.out.println(deck.getTilesMappedBySuit());
+
         deck.tenpai_update();
 
     }

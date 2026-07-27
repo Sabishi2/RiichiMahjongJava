@@ -54,6 +54,11 @@ public class Wall {
         return popSublistFromStart(this.liveWallTiles, 13);
     }
 
+    public List<Tile> drawAmount(int amount) {
+        return popSublistFromStart(this.liveWallTiles, amount);
+
+    }
+
     private List<Tile> generateRoundTiles(boolean sanma) {
 
         List<Tile> tiles = new ArrayList<>();
