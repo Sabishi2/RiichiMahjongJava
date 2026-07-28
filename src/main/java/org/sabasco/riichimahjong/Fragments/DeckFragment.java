@@ -29,6 +29,8 @@ public interface DeckFragment {
         INVALID
     }
 
+    public boolean getUnfinished();
+
     public boolean isASet();
 
     public FRAGMENT_TYPES getFragmentType();

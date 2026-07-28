@@ -9,11 +9,19 @@ import java.util.List;
 
 import org.sabasco.riichimahjong.Tile;
 
+import lombok.Getter;
+
 /**
  *
  * @author veham
  */
 public class Chow extends Set {
+
+    private boolean unfinished;
+
+    public boolean getUnfinished() {
+        return this.unfinished;
+    }
 
     @Override
     public FRAGMENT_TYPES getFragmentType() {

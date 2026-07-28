@@ -19,6 +19,12 @@ public class Pair implements DeckFragment {
     @Getter
     List<Tile> tiles;
 
+    private boolean unfinished;
+
+    public boolean getUnfinished() {
+        return this.unfinished;
+    }
+
     @Override
     public FRAGMENT_TYPES getFragmentType() {
         return FRAGMENT_TYPES.PAIR;
