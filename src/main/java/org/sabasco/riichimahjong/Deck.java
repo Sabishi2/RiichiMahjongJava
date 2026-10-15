@@ -9,7 +9,6 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
-import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.sabasco.riichimahjong.Fragments.DeckFragment;
@@ -80,7 +79,7 @@ public class Deck {
 
             for (Map.Entry<FRAGMENT_TYPES, FRAGMENT_VALIDITY> entry : validityMap.entrySet()) {
                 if (validitiesToReturn.contains(entry.getValue())) {
-                    returnValue.add(generateFragmentOfType(tempList, entry.getKey(), false, false));
+                    returnValue.add(generateFragmentOfType(tempList, entry.getKey(), false, false, false));
                 }
 
                 if (entry.getValue() == FRAGMENT_VALIDITY.UNFINISHED) {
@@ -167,6 +166,7 @@ public class Deck {
             }
             if(unusedTiles.size() == 1 && fragmentTypeCount.get(FRAGMENT_TYPES.PAIR) == 0) {
                 // Tanki wait
+                fragmentCombination.add( generateFragmentOfType(unusedTiles, FRAGMENT_TYPES.PAIR, false, false, true) );
                 tenpaiCombinations.add(fragmentCombination);
             }
             if(unusedTiles.size() == 2) {
@@ -177,6 +177,7 @@ public class Deck {
 
                     // i.e. if there is any one fragment that takes up both the unused tiles
                     if(unfinishedFragment.getTiles().size() == 2) {
+                        fragmentCombination.add( generateFragmentOfType(unusedTiles, FRAGMENT_TYPES.CHOW, false, false, true) );
                         tenpaiCombinations.add(fragmentCombination);
                     }
                 }
@@ -227,16 +228,16 @@ public class Deck {
         return false;
     }
 
-    private DeckFragment generateFragmentOfType(List<Tile> tiles, FRAGMENT_TYPES type, boolean locked, boolean open) {
+    private DeckFragment generateFragmentOfType(List<Tile> tiles, FRAGMENT_TYPES type, boolean locked, boolean open, boolean unfinished) {
         return switch (type) {
             case PAIR ->
-                new Pair(tiles);
+                new Pair(tiles, unfinished);
             case CHOW ->
-                new ChowCreator().create(tiles, locked, open);
+                new ChowCreator().create(tiles, locked, open, unfinished);
             case PUNG ->
-                new PungCreator().create(tiles, locked, open);
+                new PungCreator().create(tiles, locked, open, unfinished);
             case KONG ->
-                new KongCreator().create(tiles, locked, open);
+                new KongCreator().create(tiles, locked, open, unfinished);
         };
     }
 

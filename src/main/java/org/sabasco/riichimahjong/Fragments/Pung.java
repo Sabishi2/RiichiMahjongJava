@@ -16,12 +16,6 @@ import lombok.Getter;
  */
 public class Pung extends Set {
 
-    private boolean unfinished;
-
-    public boolean getUnfinished() {
-        return this.unfinished;
-    }
-
     @Override
     public int calculateFu() {
 
@@ -38,8 +32,8 @@ public class Pung extends Set {
         return FRAGMENT_TYPES.PUNG;
     }
 
-    public Pung(List<Tile> tiles, boolean locked, boolean open) {
-        super(tiles, locked, open);
+    public Pung(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        super(tiles, locked, open, unfinished);
     }
 
     public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {

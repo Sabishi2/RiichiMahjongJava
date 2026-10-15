@@ -18,8 +18,8 @@ import org.sabasco.riichimahjong.Fragments.Set;
 public class ChowCreator extends SetCreator {
 
     @Override
-    public Set create(List<Tile> tiles, boolean locked, boolean open) {
-        Set chow = new Chow(tiles, locked, open);
+    public Set create(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        Set chow = new Chow(tiles, locked, open, unfinished);
         chow.setFuAmount(chow.calculateFu());
         return chow;
     }

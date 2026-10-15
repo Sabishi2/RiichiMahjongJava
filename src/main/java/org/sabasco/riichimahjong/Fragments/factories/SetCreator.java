@@ -15,5 +15,5 @@ import org.sabasco.riichimahjong.Tile;
  * @author veham
  */
 abstract class SetCreator {
-    public abstract Set create(List<Tile> tiles, boolean locked, boolean open);
+    public abstract Set create(List<Tile> tiles, boolean locked, boolean open, boolean unfinished);
 }

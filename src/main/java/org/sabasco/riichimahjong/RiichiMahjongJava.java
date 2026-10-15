@@ -18,27 +18,13 @@ public class RiichiMahjongJava {
         List<Tile> tiles = lolWall.drawAmount(100);
         List<Tile> tempTiles = new ArrayList<>();
 
-        tempTiles.add(tiles.get(0));
-        tempTiles.add(tiles.get(1));
-        tempTiles.add(tiles.get(2));
-
-        tempTiles.add(tiles.get(12));
-        tempTiles.add(tiles.get(13));
-        tempTiles.add(tiles.get(14));
-
-        tempTiles.add(tiles.get(24));
-        tempTiles.add(tiles.get(25));
-        tempTiles.add(tiles.get(26));
         
-        tempTiles.add(tiles.get(36));
-        tempTiles.add(tiles.get(37));
-        
-        //int[] waitTiles = {};
-        //int[] waitTiles = getRyanmenWait();
-        //int[] waitTiles = getShanponWait();
-        //int[] waitTiles = getKanchanWait();
-        //int[] waitTiles = getPenchanWait();
-        int[] waitTiles = getTankiWait();
+        List<Integer> waitTiles = new ArrayList<Integer>(getThreeSetsAndPair());
+        waitTiles.addAll(getRyanmenWait());
+        //waitTiles.addAll(getShanponWait());
+        //waitTiles.addAll(getKanchanWait());
+        //waitTiles.addAll(getPenchanWait());
+        //waitTiles.addAll(getTankiWait());
 
         for(int tile : waitTiles) {
             tempTiles.add(tiles.get(tile));
@@ -51,29 +37,28 @@ public class RiichiMahjongJava {
 
     }
 
-    private static int[] getRyanmenWait() {
-        int[] arr = {80, 84}; 
-        return arr;
+    private static List<Integer> getThreeSetsAndPair() {
+        return List.of(0,1,2,12,13,14,24,25,26,36,37);
     }
 
-    private static int[] getShanponWait() {
-        int[] arr = {80, 81}; 
-        return arr;
+    private static List<Integer> getRyanmenWait() {
+        return List.of(80, 84);
+    }
+
+    private static List<Integer> getShanponWait() {
+        return List.of(80, 81);
     }
 
     
-    private static int[] getKanchanWait() {
-        int[] arr = {80, 88}; 
-        return arr;
+    private static List<Integer> getKanchanWait() {
+        return List.of(80, 88);
     }
     
-    private static int[] getPenchanWait() {
-        int[] arr = {64, 68}; 
-        return arr;
+    private static List<Integer> getPenchanWait() {
+        return List.of(64,68);
     }
 
-    private static int[] getTankiWait() {
-        int[] arr = {38, 90};
-        return arr;
+    private static List<Integer> getTankiWait() {
+        return List.of(38, 90);
     }
 }

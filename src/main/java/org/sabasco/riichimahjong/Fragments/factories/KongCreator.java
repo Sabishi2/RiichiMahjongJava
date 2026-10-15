@@ -17,8 +17,8 @@ import org.sabasco.riichimahjong.Tile;
 public class KongCreator extends SetCreator {
 
     @Override
-    public Set create(List<Tile> tiles, boolean locked, boolean open) {
-        Set kong = new Kong(tiles, locked, open);
+    public Set create(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        Set kong = new Kong(tiles, locked, open, unfinished);
         kong.setFuAmount(kong.calculateFu());
         return kong;
     }

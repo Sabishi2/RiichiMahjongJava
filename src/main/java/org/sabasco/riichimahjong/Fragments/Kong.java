@@ -25,8 +25,8 @@ public class Kong extends Pung {
         return FRAGMENT_TYPES.KONG;
     }
 
-    public Kong(List<Tile> tiles, boolean locked, boolean open) {
-        super(tiles, locked, open);
+    public Kong(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        super(tiles, locked, open, unfinished);
     }
 
     public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {

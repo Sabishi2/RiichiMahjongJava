@@ -24,6 +24,11 @@ public abstract class Set implements DeckFragment {
     @Getter
     private int fuAmount;
 
+    protected boolean unfinished;
+    public boolean getUnfinished() {
+        return this.unfinished;
+    }
+
     // Can't discard anymore
     protected boolean locked;
     protected boolean open;
@@ -43,15 +48,16 @@ public abstract class Set implements DeckFragment {
         return true;
     }
 
-    public Set(List<Tile> tiles, boolean locked, boolean open) {
+    public Set(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
         this.tiles = tiles;
         this.locked = locked;
         this.open = open;
+        this.unfinished = unfinished;
     }
 
     @Override
     public String toString() {
-        return "Fragment type: " + this.getFragmentType() + " Locked: " + this.getLocked() + " Open: " + this.isOpen() + " Tiles: " + this.getTiles() + "\n";
+        return "Fragment type: " + this.getFragmentType() + " | Unfinished: " + this.getUnfinished() + " | Locked: " + this.getLocked() + " | Open: " + this.isOpen() + " | Tiles: " + this.getTiles() + "\n";
     }
 
 }

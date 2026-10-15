@@ -18,8 +18,8 @@ import org.sabasco.riichimahjong.Fragments.Set;
 public class PungCreator extends SetCreator {
 
     @Override
-    public Set create(List<Tile> tiles, boolean locked, boolean open) {
-        Set pung = new Pung(tiles, locked, open);
+    public Set create(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        Set pung = new Pung(tiles, locked, open, unfinished);
         pung.setFuAmount(pung.calculateFu());
         return pung;
     }

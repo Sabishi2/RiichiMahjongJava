@@ -39,13 +39,14 @@ public class Pair implements DeckFragment {
         return DeckFragment.tilesMatch(tiles, 2);
     }
 
-    public Pair(List<Tile> tiles) {
+    public Pair(List<Tile> tiles, boolean unfinished) {
         this.tiles = tiles;
+        this.unfinished = unfinished;
     }
 
     @Override
     public String toString() {
-        return "Fragment type: " + this.getFragmentType() + " Tiles: " + this.getTiles() + "\n";
+        return "Fragment type: " + this.getFragmentType() + " | Unfinished: " + this.getUnfinished() + " | Tiles: " + this.getTiles() + "\n";
     }
 
 }

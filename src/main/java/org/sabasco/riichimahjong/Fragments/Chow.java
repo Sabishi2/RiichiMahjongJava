@@ -17,12 +17,6 @@ import lombok.Getter;
  */
 public class Chow extends Set {
 
-    private boolean unfinished;
-
-    public boolean getUnfinished() {
-        return this.unfinished;
-    }
-
     @Override
     public FRAGMENT_TYPES getFragmentType() {
         return FRAGMENT_TYPES.CHOW;
@@ -33,8 +27,8 @@ public class Chow extends Set {
         return 0;
     }
 
-    public Chow(List<Tile> tiles, boolean locked, boolean open) {
-        super(tiles, locked, open);
+    public Chow(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
+        super(tiles, locked, open, unfinished);
     }
 
     public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
