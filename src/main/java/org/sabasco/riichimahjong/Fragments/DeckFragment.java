@@ -11,7 +11,6 @@ import java.util.Map;
 
 import org.sabasco.riichimahjong.Tile;
 import org.sabasco.riichimahjong.TileValueType;
-import org.sabasco.riichimahjong.Tile.SUITS;
 import org.sabasco.riichimahjong.Tile.Suits;
 
 /**
@@ -83,6 +82,7 @@ public interface DeckFragment {
         }
 
         return map;
+
     }
 
     public static List<Tile> getFinishingTilesForSetUnfinishedByOne(DeckFragment fragment, boolean sanma) {
@@ -92,7 +92,16 @@ public interface DeckFragment {
 
         List<Tile> potentialTiles = potentialTileValues.stream().map(singleTileValue -> new Tile(potentialTileSuit, singleTileValue,-1)).toList();
 
-
+        List<Tile> returnList = new ArrayList<>();
+        for(Tile potentialTile : potentialTiles) {
+            List<Tile> tempList = new ArrayList<>(fragmentTiles);
+            tempList.add(potentialTile);
+            Map<FragmentTypes, FragmentValidity> mappedValidities = areTilesValidForFragmentTypesOf(List.of(fragment.getFragmentType()), tempList);
+            if(mappedValidities.containsValue(FragmentValidity.VALID)) {
+                returnList.add(potentialTile);
+            }
+        }
         
+        return returnList;
     }
 }

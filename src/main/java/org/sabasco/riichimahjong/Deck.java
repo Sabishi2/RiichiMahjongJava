@@ -53,9 +53,17 @@ public class Deck {
         this.inTenpai = fragmentCombinations.size() > 0; // maybe replace lol
 
         List<Tile> waitTiles = new ArrayList<>();
-        for(List<DeckFragment> fragmentCombination : fragmentCombinations) {
+        List<DeckFragment> unfinishedFragments = new ArrayList<>();
+        unfinishedFragments.addAll( 
+            fragmentCombinations.stream().flatMap(list -> list.stream()).filter(fragment -> fragment.getUnfinished()).toList()
+        );
 
-        }
+        System.out.println(fragmentCombinations);
+        waitTiles = unfinishedFragments.stream()
+        .map(fragment -> DeckFragment.getFinishingTilesForSetUnfinishedByOne(fragment, false))
+        .flatMap(tileList -> tileList.stream()).toList();
+
+        return waitTiles;
 
     }
 
