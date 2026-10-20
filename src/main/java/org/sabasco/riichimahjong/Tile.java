@@ -15,18 +15,18 @@ public class Tile implements Comparable<Tile> {
     private final int id;
 
     @Getter
-    private final SUITS suit;
+    private final Suits suit;
 
     @Getter
     private final TileValueType value;
 
-    public Tile(SUITS suit, TileValueType value, int id) {
+    public Tile(Suits suit, TileValueType value, int id) {
         this.suit = suit;
         this.value = value;
         this.id = id;
     }
 
-    public enum SUITS {
+    public enum Suits {
         MAN("Man"),
         PIN("Pin"),
         SOU("Sou"),
@@ -36,13 +36,13 @@ public class Tile implements Comparable<Tile> {
         @Getter
         public final String label;
 
-        private SUITS(String label) {
+        private Suits(String label) {
             this.label = label;
         }
 
     }
 
-    public static List<TileValueType> getEnumValuesBySuit(SUITS suit) {
+    public static List<TileValueType> getEnumValuesBySuit(Suits suit) {
         return Arrays.asList(
                 switch (suit) {
             case WIND ->
@@ -55,7 +55,7 @@ public class Tile implements Comparable<Tile> {
         );
     }
 
-    public static List<TileValueType> getEnumValuesBySuit(SUITS suit, boolean sanma) {
+    public static List<TileValueType> getEnumValuesBySuit(Suits suit, boolean sanma) {
         if (!sanma) {
             return getEnumValuesBySuit(suit);
         }

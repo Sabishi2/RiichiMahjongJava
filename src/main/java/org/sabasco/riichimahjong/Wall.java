@@ -7,7 +7,7 @@ package org.sabasco.riichimahjong;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.sabasco.riichimahjong.Tile.SUITS;
+import org.sabasco.riichimahjong.Tile.Suits;
 
 /**
  *
@@ -64,7 +64,7 @@ public class Wall {
         List<Tile> tiles = new ArrayList<>();
 
         int curId = 0;
-        for (SUITS suit : SUITS.values()) {
+        for (Suits suit : Suits.values()) {
             List<TileValueType> enumValues = Tile.getEnumValuesBySuit(suit, sanma);
             for (TileValueType value : enumValues) {
                 for (int j = 0; j < 4; j++) {

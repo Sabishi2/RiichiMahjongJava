@@ -28,15 +28,15 @@ public class Pung extends Set {
     }
 
     @Override
-    public FRAGMENT_TYPES getFragmentType() {
-        return FRAGMENT_TYPES.PUNG;
+    public FragmentTypes getFragmentType() {
+        return FragmentTypes.PUNG;
     }
 
     public Pung(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
         super(tiles, locked, open, unfinished);
     }
 
-    public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
+    public static FragmentValidity tilesAreValid(List<Tile> tiles) {
         return DeckFragment.tilesMatch(tiles, 3);
     }
 

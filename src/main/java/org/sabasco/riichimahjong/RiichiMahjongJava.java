@@ -7,19 +7,21 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_TYPES;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FragmentTypes;
 
 public class RiichiMahjongJava {
 
     public static void main(String[] args) {
-        Game game = new Game(true, 25000);
-        List<FRAGMENT_TYPES> types = Arrays.asList(FRAGMENT_TYPES.values());
-        Wall lolWall = new Wall(false);
+        boolean sanma = false;
+        Game game = new Game(sanma, 25000);
+        List<FragmentTypes> types = Arrays.asList(FragmentTypes.values());
+        Wall lolWall = new Wall(sanma);
         List<Tile> tiles = lolWall.drawAmount(100);
         List<Tile> tempTiles = new ArrayList<>();
 
         
         List<Integer> waitTiles = new ArrayList<Integer>(getThreeSetsAndPair());
+        //waitTiles.addAll(getNoten());
         waitTiles.addAll(getRyanmenWait());
         //waitTiles.addAll(getShanponWait());
         //waitTiles.addAll(getKanchanWait());
@@ -31,10 +33,19 @@ public class RiichiMahjongJava {
         }
 
         Deck deck = new Deck(tempTiles);
-        System.out.println(deck.getTilesMappedBySuit());
 
-        deck.tenpai_update();
+        deck.getWaits();
 
+        // 
+
+        // Yaku check for all waits
+        // Get waits first somehow
+
+
+    }
+
+    private static List<Integer> getNoten() {
+        return List.of(80, 99);
     }
 
     private static List<Integer> getThreeSetsAndPair() {
@@ -45,11 +56,11 @@ public class RiichiMahjongJava {
         return List.of(80, 84);
     }
 
+
     private static List<Integer> getShanponWait() {
         return List.of(80, 81);
     }
 
-    
     private static List<Integer> getKanchanWait() {
         return List.of(80, 88);
     }

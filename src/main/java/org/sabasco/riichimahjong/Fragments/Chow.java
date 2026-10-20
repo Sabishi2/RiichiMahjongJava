@@ -18,8 +18,8 @@ import lombok.Getter;
 public class Chow extends Set {
 
     @Override
-    public FRAGMENT_TYPES getFragmentType() {
-        return FRAGMENT_TYPES.CHOW;
+    public FragmentTypes getFragmentType() {
+        return FragmentTypes.CHOW;
     }
 
     @Override
@@ -31,18 +31,18 @@ public class Chow extends Set {
         super(tiles, locked, open, unfinished);
     }
 
-    public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
+    public static FragmentValidity tilesAreValid(List<Tile> tiles) {
         if (!tiles.stream().allMatch(tile -> tile.getValue().isNumber())) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
         if (!tiles.stream().allMatch(tile -> tile.getSuit().equals(tiles.get(0).getSuit()))) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
         if (tiles.size() > 3) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
         if (tiles.size() < 1) {
-            return FRAGMENT_VALIDITY.UNFINISHED;
+            return FragmentValidity.UNFINISHED;
         }
 
         List<Tile> sortedTiles = tiles.stream().sorted(Comparator.reverseOrder()).toList();
@@ -51,17 +51,17 @@ public class Chow extends Set {
             Tile currentTile = sortedTiles.get(i);
             int difference = previousTile.getValue().getNumberValue() - currentTile.getValue().getNumberValue();
             if (sortedTiles.size() == 2 && difference != 1 && difference != 2) {
-                return FRAGMENT_VALIDITY.INVALID;
+                return FragmentValidity.INVALID;
             }
             if (sortedTiles.size() == 3 && difference != 1) {
-                return FRAGMENT_VALIDITY.INVALID;
+                return FragmentValidity.INVALID;
             }
         }
 
         if (sortedTiles.size() == 3) {
-            return FRAGMENT_VALIDITY.VALID;
+            return FragmentValidity.VALID;
         }
 
-        return FRAGMENT_VALIDITY.UNFINISHED;
+        return FragmentValidity.UNFINISHED;
     }
 }

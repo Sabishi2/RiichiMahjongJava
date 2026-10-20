@@ -21,15 +21,15 @@ public class Kong extends Pung {
     }
 
     @Override
-    public FRAGMENT_TYPES getFragmentType() {
-        return FRAGMENT_TYPES.KONG;
+    public FragmentTypes getFragmentType() {
+        return FragmentTypes.KONG;
     }
 
     public Kong(List<Tile> tiles, boolean locked, boolean open, boolean unfinished) {
         super(tiles, locked, open, unfinished);
     }
 
-    public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
+    public static FragmentValidity tilesAreValid(List<Tile> tiles) {
         return DeckFragment.tilesMatch(tiles, 4);
     }
 

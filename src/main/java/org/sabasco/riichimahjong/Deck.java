@@ -12,13 +12,13 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import org.sabasco.riichimahjong.Fragments.DeckFragment;
-import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_TYPES;
-import org.sabasco.riichimahjong.Fragments.DeckFragment.FRAGMENT_VALIDITY;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FragmentTypes;
+import org.sabasco.riichimahjong.Fragments.DeckFragment.FragmentValidity;
 import org.sabasco.riichimahjong.Fragments.Pair;
 import org.sabasco.riichimahjong.Fragments.factories.ChowCreator;
 import org.sabasco.riichimahjong.Fragments.factories.KongCreator;
 import org.sabasco.riichimahjong.Fragments.factories.PungCreator;
-import org.sabasco.riichimahjong.Tile.SUITS;
+import org.sabasco.riichimahjong.Tile.Suits;
 
 /**
  *
@@ -28,35 +28,40 @@ public class Deck {
 
     private List<Tile> tiles;
     private Tile drawnTile;
+    private boolean inTenpai;
+
 
     public Deck(List<Tile> tiles) {
         this.tiles = tiles;
     }
 
-    public Map<SUITS, List<Tile>> getTilesMappedBySuit() {
+    public Map<Suits, List<Tile>> getTilesMappedBySuit() {
         return this.tiles.stream().collect(Collectors.groupingBy(Tile::getSuit));
     }
 
-    public void tenpai_update() {
+    public List<Tile> getWaits() {
+
         List<Tile> tempTiles = this.tiles;
-        List<FRAGMENT_TYPES> quickList = Arrays.asList(FRAGMENT_TYPES.PAIR, FRAGMENT_TYPES.CHOW, FRAGMENT_TYPES.PUNG);
-        List<FRAGMENT_VALIDITY> validities = Arrays.asList(FRAGMENT_VALIDITY.VALID);
+        List<FragmentTypes> quickList = Arrays.asList(FragmentTypes.PAIR, FragmentTypes.CHOW, FragmentTypes.PUNG);
+        List<FragmentValidity> validities = Arrays.asList(FragmentValidity.VALID);
         List<DeckFragment> fragments = divideTilesIntoAllPossibleFragments(new ArrayList<>(),
                 tempTiles, quickList, validities);
 
         List<List<DeckFragment>> fragmentCombinations = getAllFragmentCombinations(fragments, tempTiles); 
         fragmentCombinations = getFragmentCombinationsInTenpai(fragmentCombinations, tempTiles);
 
+        this.inTenpai = fragmentCombinations.size() > 0; // maybe replace lol
 
-        fragmentCombinations.forEach(e -> {
-            System.out.println(e);
-            System.out.println("---");
-        });
+        List<Tile> waitTiles = new ArrayList<>();
+        for(List<DeckFragment> fragmentCombination : fragmentCombinations) {
+
+        }
 
     }
 
+
     private List<DeckFragment> divideTilesIntoAllPossibleFragments(List<Tile> selectedTiles, List<Tile> tiles,
-            List<FRAGMENT_TYPES> typesToCheck, List<FRAGMENT_VALIDITY> validitiesToReturn) {
+            List<FragmentTypes> typesToCheck, List<FragmentValidity> validitiesToReturn) {
 
         // Just don't ever include INVALID in validitiesToReturn, or you can but it
         // won't be useful for anything since the fragments will be useless
@@ -68,21 +73,21 @@ public class Deck {
             tempList.addAll(selectedTiles);
             tempList.add(tiles.get(i));
 
-            Map<FRAGMENT_TYPES, FRAGMENT_VALIDITY> validityMap = DeckFragment
+            Map<FragmentTypes, FragmentValidity> validityMap = DeckFragment
                     .areTilesValidForFragmentTypesOf(typesToCheck, tempList);
 
-            List<FRAGMENT_TYPES> nextTypesToCheck = new ArrayList<>();
+            List<FragmentTypes> nextTypesToCheck = new ArrayList<>();
 
-            if (validityMap.entrySet().stream().noneMatch(entry -> entry.getValue() != FRAGMENT_VALIDITY.INVALID)) {
+            if (validityMap.entrySet().stream().noneMatch(entry -> entry.getValue() != FragmentValidity.INVALID)) {
                 continue;
             }
 
-            for (Map.Entry<FRAGMENT_TYPES, FRAGMENT_VALIDITY> entry : validityMap.entrySet()) {
+            for (Map.Entry<FragmentTypes, FragmentValidity> entry : validityMap.entrySet()) {
                 if (validitiesToReturn.contains(entry.getValue())) {
                     returnValue.add(generateFragmentOfType(tempList, entry.getKey(), false, false, false));
                 }
 
-                if (entry.getValue() == FRAGMENT_VALIDITY.UNFINISHED) {
+                if (entry.getValue() == FragmentValidity.UNFINISHED) {
                     nextTypesToCheck.add(entry.getKey());
                 }
 
@@ -158,26 +163,26 @@ public class Deck {
 
         for(List<DeckFragment> fragmentCombination : fragmentCombinations) {
             List<Tile> unusedTiles = getUnusedTiles(fragmentCombination, tiles);
-            Map<FRAGMENT_TYPES, Integer> fragmentTypeCount = getFragmentTypeCount(fragmentCombination);
+            Map<FragmentTypes, Integer> fragmentTypeCount = getFragmentTypeCount(fragmentCombination);
 
-            if(unusedTiles.size() == 0 && fragmentTypeCount.get(FRAGMENT_TYPES.PAIR) == 2) {
+            if(unusedTiles.size() == 0 && fragmentTypeCount.get(FragmentTypes.PAIR) == 2) {
                 // Shanpon wait
                 tenpaiCombinations.add(fragmentCombination);
             }
-            if(unusedTiles.size() == 1 && fragmentTypeCount.get(FRAGMENT_TYPES.PAIR) == 0) {
+            if(unusedTiles.size() == 1 && fragmentTypeCount.get(FragmentTypes.PAIR) == 0) {
                 // Tanki wait
-                fragmentCombination.add( generateFragmentOfType(unusedTiles, FRAGMENT_TYPES.PAIR, false, false, true) );
+                fragmentCombination.add( generateFragmentOfType(unusedTiles, FragmentTypes.PAIR, false, false, true) );
                 tenpaiCombinations.add(fragmentCombination);
             }
             if(unusedTiles.size() == 2) {
                 List<DeckFragment> unfinishedFragments = divideTilesIntoAllPossibleFragments(
-                    new ArrayList<>(), unusedTiles, Arrays.asList(FRAGMENT_TYPES.CHOW), Arrays.asList(FRAGMENT_VALIDITY.UNFINISHED)
+                    new ArrayList<>(), unusedTiles, Arrays.asList(FragmentTypes.CHOW), Arrays.asList(FragmentValidity.UNFINISHED)
                 );
                 for(DeckFragment unfinishedFragment : unfinishedFragments) {
 
                     // i.e. if there is any one fragment that takes up both the unused tiles
                     if(unfinishedFragment.getTiles().size() == 2) {
-                        fragmentCombination.add( generateFragmentOfType(unusedTiles, FRAGMENT_TYPES.CHOW, false, false, true) );
+                        fragmentCombination.add( generateFragmentOfType(unusedTiles, FragmentTypes.CHOW, false, false, true) );
                         tenpaiCombinations.add(fragmentCombination);
                     }
                 }
@@ -188,11 +193,11 @@ public class Deck {
         return tenpaiCombinations;
     }
 
-    private Map<FRAGMENT_TYPES, Integer> getFragmentTypeCount(List<DeckFragment> fragmentCombination) {
-        Map<FRAGMENT_TYPES, Integer> map = fragmentCombination.stream().collect(
+    private Map<FragmentTypes, Integer> getFragmentTypeCount(List<DeckFragment> fragmentCombination) {
+        Map<FragmentTypes, Integer> map = fragmentCombination.stream().collect(
             Collectors.groupingBy(DeckFragment::getFragmentType, Collectors.collectingAndThen(Collectors.counting(), Long::intValue))
         );
-        for(FRAGMENT_TYPES type : FRAGMENT_TYPES.values()) {
+        for(FragmentTypes type : FragmentTypes.values()) {
             if(!map.containsKey(type)) {
                 map.put(type, 0);
             }
@@ -228,7 +233,7 @@ public class Deck {
         return false;
     }
 
-    private DeckFragment generateFragmentOfType(List<Tile> tiles, FRAGMENT_TYPES type, boolean locked, boolean open, boolean unfinished) {
+    private DeckFragment generateFragmentOfType(List<Tile> tiles, FragmentTypes type, boolean locked, boolean open, boolean unfinished) {
         return switch (type) {
             case PAIR ->
                 new Pair(tiles, unfinished);

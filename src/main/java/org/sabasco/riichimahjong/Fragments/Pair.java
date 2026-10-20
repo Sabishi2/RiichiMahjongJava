@@ -26,8 +26,8 @@ public class Pair implements DeckFragment {
     }
 
     @Override
-    public FRAGMENT_TYPES getFragmentType() {
-        return FRAGMENT_TYPES.PAIR;
+    public FragmentTypes getFragmentType() {
+        return FragmentTypes.PAIR;
     }
 
     @Override
@@ -35,7 +35,7 @@ public class Pair implements DeckFragment {
         return false;
     }
 
-    public static FRAGMENT_VALIDITY tilesAreValid(List<Tile> tiles) {
+    public static FragmentValidity tilesAreValid(List<Tile> tiles) {
         return DeckFragment.tilesMatch(tiles, 2);
     }
 

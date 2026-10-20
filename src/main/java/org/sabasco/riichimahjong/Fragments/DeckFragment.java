@@ -4,11 +4,15 @@
  */
 package org.sabasco.riichimahjong.Fragments;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.sabasco.riichimahjong.Tile;
+import org.sabasco.riichimahjong.TileValueType;
+import org.sabasco.riichimahjong.Tile.SUITS;
+import org.sabasco.riichimahjong.Tile.Suits;
 
 /**
  *
@@ -16,14 +20,14 @@ import org.sabasco.riichimahjong.Tile;
  */
 public interface DeckFragment {
 
-    public enum FRAGMENT_TYPES {
+    public enum FragmentTypes {
         PAIR,
         CHOW,
         PUNG,
         KONG
     }
 
-    public enum FRAGMENT_VALIDITY {
+    public enum FragmentValidity {
         VALID,
         UNFINISHED,
         INVALID
@@ -33,52 +37,62 @@ public interface DeckFragment {
 
     public boolean isASet();
 
-    public FRAGMENT_TYPES getFragmentType();
+    public FragmentTypes getFragmentType();
 
     public List<Tile> getTiles();
 
-    public static FRAGMENT_VALIDITY tilesMatch(List<Tile> tiles, int max) {
+    public static FragmentValidity tilesMatch(List<Tile> tiles, int max) {
         if (!tiles.stream().allMatch(tile -> tile.getSuit().equals(tiles.get(0).getSuit()))) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
         if (tiles.size() > max) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
         if (tiles.size() < 1) {
-            return FRAGMENT_VALIDITY.UNFINISHED;
+            return FragmentValidity.UNFINISHED;
         }
 
         boolean allMatch = tiles.stream().allMatch(tile -> tiles.get(0).getValue().equals(tile.getValue()));
 
         if (!allMatch) {
-            return FRAGMENT_VALIDITY.INVALID;
+            return FragmentValidity.INVALID;
         }
 
         if (tiles.size() == max) {
-            return FRAGMENT_VALIDITY.VALID;
+            return FragmentValidity.VALID;
         }
 
-        return FRAGMENT_VALIDITY.UNFINISHED;
+        return FragmentValidity.UNFINISHED;
 
     }
 
-    public static Map<FRAGMENT_TYPES, FRAGMENT_VALIDITY> areTilesValidForFragmentTypesOf(List<FRAGMENT_TYPES> types, List<Tile> tiles) {
-        Map<FRAGMENT_TYPES, FRAGMENT_VALIDITY> map = new HashMap<>();
+    public static Map<FragmentTypes, FragmentValidity> areTilesValidForFragmentTypesOf(List<FragmentTypes> types, List<Tile> tiles) {
+        Map<FragmentTypes, FragmentValidity> map = new HashMap<>();
 
-        for (FRAGMENT_TYPES type : types) {
+        for (FragmentTypes type : types) {
             switch (type) {
                 case PAIR ->
-                    map.put(FRAGMENT_TYPES.PAIR, Pair.tilesAreValid(tiles));
+                    map.put(FragmentTypes.PAIR, Pair.tilesAreValid(tiles));
                 case CHOW ->
-                    map.put(FRAGMENT_TYPES.CHOW, Chow.tilesAreValid(tiles));
+                    map.put(FragmentTypes.CHOW, Chow.tilesAreValid(tiles));
                 case PUNG ->
-                    map.put(FRAGMENT_TYPES.PUNG, Pung.tilesAreValid(tiles));
+                    map.put(FragmentTypes.PUNG, Pung.tilesAreValid(tiles));
                 case KONG ->
-                    map.put(FRAGMENT_TYPES.KONG, Kong.tilesAreValid(tiles));
+                    map.put(FragmentTypes.KONG, Kong.tilesAreValid(tiles));
             }
         }
 
         return map;
     }
 
+    public static List<Tile> getFinishingTilesForSetUnfinishedByOne(DeckFragment fragment, boolean sanma) {
+        List<Tile> fragmentTiles = fragment.getTiles();
+        Suits potentialTileSuit = fragmentTiles.getFirst().getSuit();
+        List<TileValueType> potentialTileValues = Tile.getEnumValuesBySuit(potentialTileSuit, sanma);
+
+        List<Tile> potentialTiles = potentialTileValues.stream().map(singleTileValue -> new Tile(potentialTileSuit, singleTileValue,-1)).toList();
+
+
+        
+    }
 }
