@@ -18,6 +18,21 @@ public enum NUMBERS implements TileValueType {
     EIGHT(8),
     NINE(9);
 
+    public static NUMBERS getEnumByNumberValue(int numberValue) {
+        return switch(numberValue) {
+            case 1 -> NUMBERS.ONE;
+            case 2 -> NUMBERS.TWO;
+            case 3 -> NUMBERS.THREE;
+            case 4 -> NUMBERS.FOUR;
+            case 5 -> NUMBERS.FIVE;
+            case 6 -> NUMBERS.SIX;
+            case 7 -> NUMBERS.SEVEN;
+            case 8 -> NUMBERS.EIGHT;
+            case 9 -> NUMBERS.NINE;
+            default -> NUMBERS.ONE;
+        };
+    } 
+
     public boolean isTerminal() {
         return this.equals(NUMBERS.ONE) || this.equals(NUMBERS.NINE); 
     }

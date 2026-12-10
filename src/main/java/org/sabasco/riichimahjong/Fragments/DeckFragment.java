@@ -104,5 +104,6 @@ public interface DeckFragment {
         }
         
         return returnList;
+        //return returnList.stream().distinct().toList();
     }
 }

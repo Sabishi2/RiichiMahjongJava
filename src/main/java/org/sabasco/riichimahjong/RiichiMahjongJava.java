@@ -3,37 +3,41 @@
  */
 package org.sabasco.riichimahjong;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import org.sabasco.riichimahjong.Fragments.DeckFragment.FragmentTypes;
+import org.sabasco.riichimahjong.Tile.Suits;
 
 public class RiichiMahjongJava {
 
     public static void main(String[] args) {
         boolean sanma = false;
         Game game = new Game(sanma, 25000);
-        List<FragmentTypes> types = Arrays.asList(FragmentTypes.values());
-        Wall lolWall = new Wall(sanma);
-        List<Tile> tiles = lolWall.drawAmount(100);
-        List<Tile> tempTiles = new ArrayList<>();
-
         
-        List<Integer> waitTiles = new ArrayList<Integer>(getThreeSetsAndPair());
-        //waitTiles.addAll(getNoten());
-        //waitTiles.addAll(getRyanmenWait());
-        waitTiles.addAll(getShanponWait());
-        //waitTiles.addAll(getKanchanWait());
-        //waitTiles.addAll(getPenchanWait());
-        //waitTiles.addAll(getTankiWait());
+        
+        List<Tile> tempTiles = new ArrayList<>();
+        //tempTiles.addAll(getThreeSetsAndPair());
+        //tempTiles.addAll(getNoten());
+        //tempTiles.addAll(getRyanmenWait());
+        //tempTiles.addAll(getShanponWait());
+        //tempTiles.addAll(getKanchanWait());
+        //tempTiles.addAll(getPenchanWait());
+        //tempTiles.addAll(getTankiWait());
+        //tempTiles.addAll(getChiitoitsuTenpai());
+        tempTiles.addAll(useParserAndHandleErrors("S3 S4 S5 S6 S7 M1 M1 M2 M3 M4 SW SW SW"));
 
+        /* 
         for(int tile : waitTiles) {
             tempTiles.add(tiles.get(tile));
         }
+        */
 
         Deck deck = new Deck(tempTiles);
 
+        System.out.println(deck);
         System.out.println(deck.getWaits());
 
         // 
@@ -44,32 +48,101 @@ public class RiichiMahjongJava {
 
     }
 
-    private static List<Integer> getNoten() {
-        return List.of(80, 99);
+    private static List<Tile> useParserAndHandleErrors(String stringToParse) {
+        try {
+            return parseTilesFromString(stringToParse);
+        } 
+        catch(IOException e) {
+            System.out.println(e.getMessage());
+            return List.of();
+        }
+        
+    }
+    private static List<Tile> getNoten() {
+        return useParserAndHandleErrors("S3 S7");
     }
 
-    private static List<Integer> getThreeSetsAndPair() {
-        return List.of(0,1,2,12,13,14,24,25,26,36,37);
+    private static List<Tile> getThreeSetsAndPair() {
+        return useParserAndHandleErrors("M1 M1 M1 M4 M4 M4 M7 M7 M7 P1 P1");
     }
 
-    private static List<Integer> getRyanmenWait() {
-        return List.of(80, 84);
+    private static List<Tile> getRyanmenWait() {
+        return useParserAndHandleErrors("S3 S4");
     }
 
 
-    private static List<Integer> getShanponWait() {
-        return List.of(80, 81);
+    private static List<Tile> getShanponWait() {
+        return useParserAndHandleErrors("S3 S3");
     }
 
-    private static List<Integer> getKanchanWait() {
-        return List.of(80, 88);
+    private static List<Tile> getKanchanWait() {
+        return useParserAndHandleErrors("S3 S5");
     }
     
-    private static List<Integer> getPenchanWait() {
-        return List.of(64,68);
+    private static List<Tile> getPenchanWait() {
+        return useParserAndHandleErrors("P8 P9");
     }
 
-    private static List<Integer> getTankiWait() {
-        return List.of(38, 90);
+    private static List<Tile> getTankiWait() {
+        // only works with getThreeSetsAndPair method since it completes the set there
+        return useParserAndHandleErrors("P1 M1");
     }
+
+    private static List<Tile> getChiitoitsuTenpai() {
+        return useParserAndHandleErrors("S1 S1 M1 M1 P1 P1 P2 P2 SW SW GD GD RD");
+    }
+
+    private static List<Tile> parseTilesFromString(String stringToParse) throws IOException{
+        /*
+            S1-9,M1-9,P1-9,EW,SW,NW,WW,GD,RD,WD
+            Returns tiles with id of -1
+            Write all the tiles you want in a string with a space in between
+        */
+        String[] stringList = stringToParse.split(" ");
+        ArrayList<Tile> tileList = new ArrayList<>();
+        for(String curString : stringList) {
+            char curSuit = curString.charAt(0);
+            int numberValue = curString.charAt(1) - '0'; // Used only if the tile is a number tile
+            Tile newTile;
+            switch (curSuit) {
+                case 'S':
+                    if(curString.charAt(1) == 'W') {
+                        newTile = new Tile(Suits.WIND, WINDS.SOUTH, -1);
+                    } else {
+                        newTile = new Tile(Suits.SOU, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                    }
+                    break;
+                case 'M':
+                    newTile = new Tile(Suits.MAN, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                    break;
+                case 'P':
+                    newTile = new Tile(Suits.PIN, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                    break;
+                case 'E':
+                    newTile = new Tile(Suits.WIND, WINDS.EAST, -1);
+                    break;
+                case 'N':
+                    newTile = new Tile(Suits.WIND, WINDS.NORTH, -1);
+                    break;
+                case 'W':
+                    if(curString.charAt(1) == 'W') {
+                        newTile = new Tile(Suits.WIND, WINDS.WEST, -1);
+                    } else {
+                        newTile = new Tile(Suits.DRAGON, DRAGONS.WHITE, -1);
+                    }
+                    break;
+                case 'G':
+                    newTile = new Tile(Suits.DRAGON, DRAGONS.GREEN, -1);
+                    break;
+                case 'R':
+                    newTile = new Tile(Suits.DRAGON, DRAGONS.RED, -1);
+                    break;
+                default:
+                    throw new IOException("Invalid input " + curString);
+            }
+            tileList.add(newTile);
+        }
+        return tileList;
+    }
+
 }

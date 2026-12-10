@@ -210,6 +210,11 @@ public class Deck {
                     }
                 }
             }
+            if(unusedTiles.size() == 1 && fragmentTypeCount.get(FragmentTypes.PAIR) == 6) {
+                // Seven pairs
+                fragmentCombination.add(generateFragmentOfType(unusedTiles, FragmentTypes.PAIR, false, false, true));
+                tenpaiCombinations.add(fragmentCombination);
+            } 
 
         }
 
@@ -267,6 +272,12 @@ public class Deck {
             case KONG ->
                 new KongCreator().create(tiles, locked, open, unfinished);
         };
+    }
+
+    @Override
+    public String toString() {
+        String tilesString = this.tiles.stream().map(tile -> tile.toString()).reduce((str1, str2) -> str1 + "\n" + str2).orElse("");
+        return "In tenpai: "+this.inTenpai+"\nTiles: "+tilesString;
     }
 
 }
