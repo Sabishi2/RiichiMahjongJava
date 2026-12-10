@@ -23,10 +23,10 @@ public class RiichiMahjongJava {
         List<Integer> waitTiles = new ArrayList<Integer>(getThreeSetsAndPair());
         //waitTiles.addAll(getNoten());
         //waitTiles.addAll(getRyanmenWait());
-        //waitTiles.addAll(getShanponWait());
+        waitTiles.addAll(getShanponWait());
         //waitTiles.addAll(getKanchanWait());
         //waitTiles.addAll(getPenchanWait());
-        waitTiles.addAll(getTankiWait());
+        //waitTiles.addAll(getTankiWait());
 
         for(int tile : waitTiles) {
             tempTiles.add(tiles.get(tile));

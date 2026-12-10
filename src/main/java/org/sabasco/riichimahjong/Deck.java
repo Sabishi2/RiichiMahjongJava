@@ -50,15 +50,30 @@ public class Deck {
         List<List<DeckFragment>> fragmentCombinations = getAllFragmentCombinations(fragments, tempTiles); 
         fragmentCombinations = getFragmentCombinationsInTenpai(fragmentCombinations, tempTiles);
 
-        this.inTenpai = fragmentCombinations.size() > 0; // maybe replace lol
+        this.inTenpai = fragmentCombinations.size() > 0; // maybe replace
 
         List<Tile> waitTiles = new ArrayList<>();
         List<DeckFragment> unfinishedFragments = new ArrayList<>();
         unfinishedFragments.addAll( 
             fragmentCombinations.stream().flatMap(list -> list.stream()).filter(fragment -> fragment.getUnfinished()).toList()
         );
-
+        
         System.out.println(fragmentCombinations);
+        if(unfinishedFragments.size() == 0 ) {
+            unfinishedFragments.addAll( 
+                fragmentCombinations.stream().flatMap(list -> list.stream()).filter(fragment -> fragment.getFragmentType() == FragmentTypes.PAIR).toList()
+            );
+            // if not a shanpon wait
+            if(unfinishedFragments.size() != 2) {
+                return waitTiles;
+            }
+            else {
+                waitTiles = unfinishedFragments.stream().map(fragment -> 
+                        new Tile(fragment.getTiles().getFirst().getSuit(), fragment.getTiles().getFirst().getValue(), -1))
+                    .toList();
+                return waitTiles;
+            }
+        } 
         waitTiles = unfinishedFragments.stream()
         .map(fragment -> DeckFragment.getFinishingTilesForSetUnfinishedByOne(fragment, false))
         .flatMap(tileList -> tileList.stream()).toList();
@@ -70,7 +85,7 @@ public class Deck {
 
     private List<DeckFragment> divideTilesIntoAllPossibleFragments(List<Tile> selectedTiles, List<Tile> tiles,
             List<FragmentTypes> typesToCheck, List<FragmentValidity> validitiesToReturn) {
-
+        // Recursive function so on first call selectedTiles should likely be an empty list
         // Just don't ever include INVALID in validitiesToReturn, or you can but it
         // won't be useful for anything since the fragments will be useless
 

@@ -86,6 +86,7 @@ public interface DeckFragment {
     }
 
     public static List<Tile> getFinishingTilesForSetUnfinishedByOne(DeckFragment fragment, boolean sanma) {
+        // For sets/fragments that require one tile to finish
         List<Tile> fragmentTiles = fragment.getTiles();
         Suits potentialTileSuit = fragmentTiles.getFirst().getSuit();
         List<TileValueType> potentialTileValues = Tile.getEnumValuesBySuit(potentialTileSuit, sanma);
