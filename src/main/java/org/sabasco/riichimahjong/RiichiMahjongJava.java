@@ -26,8 +26,8 @@ public class RiichiMahjongJava {
         //tempTiles.addAll(getKanchanWait());
         //tempTiles.addAll(getPenchanWait());
         //tempTiles.addAll(getTankiWait());
-        //tempTiles.addAll(getChiitoitsuTenpai());
-        tempTiles.addAll(useParserAndHandleErrors("S3 S4 S5 S6 S7 M1 M1 M2 M3 M4 SW SW SW"));
+        tempTiles.addAll(getChiitoitsuTenpai());
+        //tempTiles.addAll(useParserAndHandleErrors("S3 S4 S5 S6 S7 M1 M1 M2 M3 M4 SW SW SW"));
 
         /* 
         for(int tile : waitTiles) {
@@ -89,7 +89,7 @@ public class RiichiMahjongJava {
     }
 
     private static List<Tile> getChiitoitsuTenpai() {
-        return useParserAndHandleErrors("S1 S1 M1 M1 P1 P1 P2 P2 SW SW GD GD RD");
+        return useParserAndHandleErrors("S1 S1 S1 S1 P1 P1 P2 P2 SW SW GD GD RD");
     }
 
     private static List<Tile> parseTilesFromString(String stringToParse) throws IOException{

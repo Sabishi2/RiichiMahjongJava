@@ -76,6 +76,10 @@ public class Tile implements Comparable<Tile> {
 
     }
 
+    public boolean isACopyOf(Tile other) {
+        return this.getSuit() == other.getSuit() && this.getValue() == other.getValue();
+    }
+
     @Override
     public int compareTo(Tile other) {
         if (other == null) {

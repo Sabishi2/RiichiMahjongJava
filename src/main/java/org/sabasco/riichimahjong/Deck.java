@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Predicate;
+import java.util.stream.Collector;
 import java.util.stream.Collectors;
 
 import org.sabasco.riichimahjong.Fragments.DeckFragment;
@@ -211,9 +212,17 @@ public class Deck {
                 }
             }
             if(unusedTiles.size() == 1 && fragmentTypeCount.get(FragmentTypes.PAIR) == 6) {
-                // Seven pairs
-                fragmentCombination.add(generateFragmentOfType(unusedTiles, FragmentTypes.PAIR, false, false, true));
-                tenpaiCombinations.add(fragmentCombination);
+                // Seven pairs, has to check that all pairs are unique
+                
+                ArrayList<Tile> tilesToEnsureAreUnique = new ArrayList<>();
+                tilesToEnsureAreUnique.addAll(fragmentCombination.stream().map(combination -> combination.getTiles().getFirst()).toList());
+                tilesToEnsureAreUnique.addAll(unusedTiles);
+                boolean allAreUnique = tilesToEnsureAreUnique.stream().collect(Collectors.groupingBy(Tile::getSuit, Collectors.groupingBy(Tile::getValue, Collectors.counting()))).values().stream().map(thing -> thing.values()).flatMap(coll -> coll.stream()).allMatch(num -> num == 1);
+                
+                if(allAreUnique) {
+                    fragmentCombination.add(generateFragmentOfType(unusedTiles, FragmentTypes.PAIR, false, false, true));
+                    tenpaiCombinations.add(fragmentCombination);
+                }
             } 
 
         }
