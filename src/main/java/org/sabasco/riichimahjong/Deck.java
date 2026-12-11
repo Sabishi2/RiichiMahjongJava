@@ -8,6 +8,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map.Entry;
+import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collector;
 import java.util.stream.Collectors;
@@ -77,12 +81,49 @@ public class Deck {
         } 
         waitTiles = unfinishedFragments.stream()
         .map(fragment -> DeckFragment.getFinishingTilesForSetUnfinishedByOne(fragment, false))
-        .flatMap(tileList -> tileList.stream()).toList();
+        .flatMap(tileList -> tileList.stream()).filter(distinctByKeys(Tile::getSuit, Tile::getValue)).toList();
 
-        return waitTiles;
 
+        if(waitIsValid(waitTiles)) {
+            return waitTiles;
+        }
+        return new ArrayList<>();
     }
 
+    @SafeVarargs
+    public static <T> Predicate<T> distinctByKeys(Function<? super T, ?>... keyExtractors) {
+        List<Function<? super T, ?>> extractors = List.of(keyExtractors);
+        Set<List<?>> seen = ConcurrentHashMap.newKeySet();
+        return t -> seen.add(extractors.stream().map(ke -> ke.apply(t)).toList());
+    }
+
+    private boolean waitIsValid(List<Tile> waitTiles) {
+        // This method's name is a bit weird, but it checks that the wait tiles given by getWaits() are actually feasible to get
+        // This essentially means ensuring that the player isn't holding all 4 copies of the wait tiles, as that is not a valid tenpai
+    
+        Set<Entry<Suits, Map<TileValueType, Long>>> tileAmountsMappedBySuitAndValue = this.tiles.stream().collect(
+            Collectors.groupingBy(Tile::getSuit, Collectors.groupingBy(Tile::getValue, Collectors.counting()))
+        ).entrySet();
+
+        List<Tile> tilesWithFourCopiesInDeck = new ArrayList<>();
+        for(Entry<Suits,Map<TileValueType, Long>> tileAmountsOfSuit : tileAmountsMappedBySuitAndValue) {
+            for(Entry<TileValueType, Long> tileAmount : tileAmountsOfSuit.getValue().entrySet()) {
+                if(tileAmount.getValue() == 4) {
+                    tilesWithFourCopiesInDeck.add(new Tile(tileAmountsOfSuit.getKey(), tileAmount.getKey(), -1));
+                }
+            }
+        }
+
+        int waitTileCounter = waitTiles.size();
+        for(Tile tile : tilesWithFourCopiesInDeck) {
+
+            if(waitTiles.contains(tile)) {
+                waitTileCounter-=1;
+            }
+        }
+
+       return waitTileCounter>0;
+    }
 
     private List<DeckFragment> divideTilesIntoAllPossibleFragments(List<Tile> selectedTiles, List<Tile> tiles,
             List<FragmentTypes> typesToCheck, List<FragmentValidity> validitiesToReturn) {

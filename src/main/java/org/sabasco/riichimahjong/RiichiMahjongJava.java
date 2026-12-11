@@ -26,8 +26,8 @@ public class RiichiMahjongJava {
         //tempTiles.addAll(getKanchanWait());
         //tempTiles.addAll(getPenchanWait());
         //tempTiles.addAll(getTankiWait());
-        tempTiles.addAll(getChiitoitsuTenpai());
-        //tempTiles.addAll(useParserAndHandleErrors("S3 S4 S5 S6 S7 M1 M1 M2 M3 M4 SW SW SW"));
+        //tempTiles.addAll(getChiitoitsuTenpai());
+        tempTiles.addAll(useParserAndHandleErrors("S6 S6 S7 S7 M1 M1 M1 M2 M3 M4 SW SW SW"));
 
         /* 
         for(int tile : waitTiles) {
@@ -89,17 +89,18 @@ public class RiichiMahjongJava {
     }
 
     private static List<Tile> getChiitoitsuTenpai() {
-        return useParserAndHandleErrors("S1 S1 S1 S1 P1 P1 P2 P2 SW SW GD GD RD");
+        return useParserAndHandleErrors("S1 S1 M1 M1 P1 P1 P2 P2 SW SW GD GD RD");
     }
 
     private static List<Tile> parseTilesFromString(String stringToParse) throws IOException{
         /*
             S1-9,M1-9,P1-9,EW,SW,NW,WW,GD,RD,WD
-            Returns tiles with id of -1
+            Returns tiles with ids spanning from -2 to -2-n
             Write all the tiles you want in a string with a space in between
         */
         String[] stringList = stringToParse.split(" ");
         ArrayList<Tile> tileList = new ArrayList<>();
+        int id = -2;
         for(String curString : stringList) {
             char curSuit = curString.charAt(0);
             int numberValue = curString.charAt(1) - '0'; // Used only if the tile is a number tile
@@ -107,40 +108,41 @@ public class RiichiMahjongJava {
             switch (curSuit) {
                 case 'S':
                     if(curString.charAt(1) == 'W') {
-                        newTile = new Tile(Suits.WIND, WINDS.SOUTH, -1);
+                        newTile = new Tile(Suits.WIND, WINDS.SOUTH, id);
                     } else {
-                        newTile = new Tile(Suits.SOU, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                        newTile = new Tile(Suits.SOU, NUMBERS.getEnumByNumberValue(numberValue), id);
                     }
                     break;
                 case 'M':
-                    newTile = new Tile(Suits.MAN, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                    newTile = new Tile(Suits.MAN, NUMBERS.getEnumByNumberValue(numberValue), id);
                     break;
                 case 'P':
-                    newTile = new Tile(Suits.PIN, NUMBERS.getEnumByNumberValue(numberValue), -1);
+                    newTile = new Tile(Suits.PIN, NUMBERS.getEnumByNumberValue(numberValue), id);
                     break;
                 case 'E':
-                    newTile = new Tile(Suits.WIND, WINDS.EAST, -1);
+                    newTile = new Tile(Suits.WIND, WINDS.EAST, id);
                     break;
                 case 'N':
-                    newTile = new Tile(Suits.WIND, WINDS.NORTH, -1);
+                    newTile = new Tile(Suits.WIND, WINDS.NORTH, id);
                     break;
                 case 'W':
                     if(curString.charAt(1) == 'W') {
-                        newTile = new Tile(Suits.WIND, WINDS.WEST, -1);
+                        newTile = new Tile(Suits.WIND, WINDS.WEST, id);
                     } else {
-                        newTile = new Tile(Suits.DRAGON, DRAGONS.WHITE, -1);
+                        newTile = new Tile(Suits.DRAGON, DRAGONS.WHITE, id);
                     }
                     break;
                 case 'G':
-                    newTile = new Tile(Suits.DRAGON, DRAGONS.GREEN, -1);
+                    newTile = new Tile(Suits.DRAGON, DRAGONS.GREEN, id);
                     break;
                 case 'R':
-                    newTile = new Tile(Suits.DRAGON, DRAGONS.RED, -1);
+                    newTile = new Tile(Suits.DRAGON, DRAGONS.RED, id);
                     break;
                 default:
                     throw new IOException("Invalid input " + curString);
             }
             tileList.add(newTile);
+            id -= 1;
         }
         return tileList;
     }

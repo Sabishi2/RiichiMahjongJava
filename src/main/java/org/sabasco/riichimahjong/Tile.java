@@ -80,6 +80,20 @@ public class Tile implements Comparable<Tile> {
         return this.getSuit() == other.getSuit() && this.getValue() == other.getValue();
     }
 
+    @Override 
+    public boolean equals(Object o) {
+        if(o == this) {
+            return true;
+        }
+
+        if (!(o instanceof Tile)) {
+            return false;
+        }
+
+        Tile tile = (Tile) o;
+        return this.getSuit() == tile.getSuit() && this.getValue() == tile.getValue() && this.getId() == tile.getId();
+    }
+
     @Override
     public int compareTo(Tile other) {
         if (other == null) {
