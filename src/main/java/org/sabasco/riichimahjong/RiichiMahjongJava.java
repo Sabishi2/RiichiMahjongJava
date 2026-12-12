@@ -27,7 +27,7 @@ public class RiichiMahjongJava {
         //tempTiles.addAll(getPenchanWait());
         //tempTiles.addAll(getTankiWait());
         //tempTiles.addAll(getChiitoitsuTenpai());
-        tempTiles.addAll(useParserAndHandleErrors("S6 S6 S7 S7 M1 M1 M1 M2 M3 M4 SW SW SW"));
+        tempTiles.addAll(useParserAndHandleErrors("S4 S4 S5 S5 S6 S6 S7 S7 M3 M4 M5 SW SW"));
 
         /* 
         for(int tile : waitTiles) {
@@ -40,11 +40,15 @@ public class RiichiMahjongJava {
         System.out.println(deck);
         System.out.println(deck.getWaits());
 
-        // 
+        // After discarding tile the pipeline
+        // Call deck.getWaits() -> getWaits checks tenpai ->  
 
         // Yaku check for all waits
         // Get waits first somehow
 
+        // Yaku interface
+        // Contains: Requires menzen(bool) Han amount in menzen(int), Han amount with open hand(int), Description for Yaku(String), 
+        // Maybe an example hand(would have to be a custom class), Method that takes deck and an 
 
     }
 
@@ -97,6 +101,7 @@ public class RiichiMahjongJava {
             S1-9,M1-9,P1-9,EW,SW,NW,WW,GD,RD,WD
             Returns tiles with ids spanning from -2 to -2-n
             Write all the tiles you want in a string with a space in between
+            Watch out for leading and trailing spaces, they'll break the method
         */
         String[] stringList = stringToParse.split(" ");
         ArrayList<Tile> tileList = new ArrayList<>();

@@ -33,7 +33,7 @@ public class Deck {
 
     private List<Tile> tiles;
     private Tile drawnTile;
-    private boolean inTenpai;
+    private boolean inTenpai; // May be useless, holding onto it for now but remove later if useless. Just risks 
 
 
     public Deck(List<Tile> tiles) {
@@ -58,32 +58,35 @@ public class Deck {
         this.inTenpai = fragmentCombinations.size() > 0; // maybe replace
 
         List<Tile> waitTiles = new ArrayList<>();
+
+        // Remember unfinishedfragments is just a flat list of all the unfinished deck fragments.
+        // They're not ordered with any of the hands/fragmentcombinations that they come from
         List<DeckFragment> unfinishedFragments = new ArrayList<>();
         unfinishedFragments.addAll( 
             fragmentCombinations.stream().flatMap(list -> list.stream()).filter(fragment -> fragment.getUnfinished()).toList()
         );
         
         System.out.println(fragmentCombinations);
-        if(unfinishedFragments.size() == 0 ) {
-            unfinishedFragments.addAll( 
-                fragmentCombinations.stream().flatMap(list -> list.stream()).filter(fragment -> fragment.getFragmentType() == FragmentTypes.PAIR).toList()
-            );
-            // if not a shanpon wait
-            if(unfinishedFragments.size() != 2) {
-                return waitTiles;
-            }
-            else {
-                waitTiles = unfinishedFragments.stream().map(fragment -> 
-                        new Tile(fragment.getTiles().getFirst().getSuit(), fragment.getTiles().getFirst().getValue(), -1))
-                    .toList();
-                return waitTiles;
-            }
-        } 
-        waitTiles = unfinishedFragments.stream()
-        .map(fragment -> DeckFragment.getFinishingTilesForSetUnfinishedByOne(fragment, false))
-        .flatMap(tileList -> tileList.stream()).filter(distinctByKeys(Tile::getSuit, Tile::getValue)).toList();
+        
 
+        // Check if there are any shanpon waits 
+        // (since the fragments are listed as pairs and thus not unfinished they have to be checked for seperately)
+        for(List<DeckFragment> combination : fragmentCombinations) {
+            List<DeckFragment> pairs = combination.stream().filter(fragment -> fragment.getFragmentType() == FragmentTypes.PAIR).toList();
+            if(pairs.size() == 2) {
+                waitTiles.addAll( pairs.stream().map(pair -> pair.getTiles().getFirst()).toList() );
+            }
+        }
 
+        // Get wait tiles for all the unfinished fragments 
+        waitTiles.addAll(
+            unfinishedFragments.stream()
+            .map(fragment -> DeckFragment.getFinishingTilesForSetUnfinishedByOne(fragment, false))
+            .flatMap(tileList -> tileList.stream()).toList()
+        );
+
+        // Filter duplicates
+        waitTiles = waitTiles.stream().filter(distinctByKeys(Tile::getSuit, Tile::getValue)).toList();
         if(waitIsValid(waitTiles)) {
             return waitTiles;
         }
