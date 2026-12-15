@@ -20,9 +20,9 @@ public class Game {
     private Round currentRound;
 
     public Game(boolean sanma, int startingPoints) {
-        List<WINDS> tempWinds = new ArrayList<>(Arrays.asList(WINDS.values()));
+        List<Winds> tempWinds = new ArrayList<>(Arrays.asList(Winds.values()));
         if(sanma) {
-            tempWinds.remove(WINDS.NORTH);
+            tempWinds.remove(Winds.NORTH);
         }
         this.players = tempWinds.stream().map(wind -> new Player(wind, startingPoints)).toList();
 

@@ -12,13 +12,13 @@ package org.sabasco.riichimahjong;
 public class Round {
 
     Wall roundWall;
-    WINDS roundWind;
-    WINDS tableWind;
+    Winds roundWind;
+    Winds tableWind;
     int honba;
     int roundNumber;
 
 
-    public Round(boolean sanma, WINDS roundWind, WINDS tableWind, int honba, int roundNumber) {
+    public Round(boolean sanma, Winds roundWind, Winds tableWind, int honba, int roundNumber) {
         this.roundWall = new Wall(sanma);
         this.roundWind = roundWind;
         this.tableWind = tableWind;

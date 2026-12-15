@@ -90,6 +90,7 @@ public class Deck {
         if(waitIsValid(waitTiles)) {
             return waitTiles;
         }
+
         return new ArrayList<>();
     }
 
@@ -103,6 +104,7 @@ public class Deck {
     private boolean waitIsValid(List<Tile> waitTiles) {
         // This method's name is a bit weird, but it checks that the wait tiles given by getWaits() are actually feasible to get
         // This essentially means ensuring that the player isn't holding all 4 copies of the wait tiles, as that is not a valid tenpai
+        // If other things that need to be checked at the end they should also be added to this method
     
         Set<Entry<Suits, Map<TileValueType, Long>>> tileAmountsMappedBySuitAndValue = this.tiles.stream().collect(
             Collectors.groupingBy(Tile::getSuit, Collectors.groupingBy(Tile::getValue, Collectors.counting()))

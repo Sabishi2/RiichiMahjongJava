@@ -13,17 +13,17 @@ import java.util.ArrayList;
  */
 public class Player {
 
-    private WINDS wind;
+    private Winds wind;
     private int points;
     private boolean dealer;
     
     private Deck deck;
 
-    public Player(WINDS wind, int points) {
+    public Player(Winds wind, int points) {
         this.wind = wind;
         this.points = points;
         this.deck = new Deck(new ArrayList<>());
-        this.dealer = wind == WINDS.EAST;
+        this.dealer = wind == Winds.EAST;
     }
 
 

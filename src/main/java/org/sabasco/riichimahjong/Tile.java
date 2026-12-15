@@ -46,11 +46,11 @@ public class Tile implements Comparable<Tile> {
         return Arrays.asList(
                 switch (suit) {
             case WIND ->
-                WINDS.values();
+                Winds.values();
             case DRAGON ->
-                DRAGONS.values();
+                Dragons.values();
             default ->
-                NUMBERS.values();
+                Numbers.values();
         }
         );
     }
@@ -60,17 +60,17 @@ public class Tile implements Comparable<Tile> {
             return getEnumValuesBySuit(suit);
         }
 
-        TileValueType manArray[] = {NUMBERS.ONE, NUMBERS.NINE};
+        TileValueType manArray[] = {Numbers.ONE, Numbers.NINE};
         return Arrays.asList(
                 switch (suit) {
             case WIND ->
-                WINDS.values();
+                Winds.values();
             case DRAGON ->
-                DRAGONS.values();
+                Dragons.values();
             case MAN ->
                 manArray;
             default ->
-                NUMBERS.values();
+                Numbers.values();
         }
         );
 

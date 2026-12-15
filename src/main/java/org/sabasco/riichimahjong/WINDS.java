@@ -2,7 +2,7 @@ package org.sabasco.riichimahjong;
 
 import lombok.Getter;
 
-public enum WINDS implements TileValueType {
+public enum Winds implements TileValueType {
     EAST("East", 0),
     SOUTH("South", 1),
     WEST("West", 2),
@@ -30,7 +30,7 @@ public enum WINDS implements TileValueType {
     @Getter
     public final int numberValue;
     
-    WINDS(String label, int numberValue) {
+    Winds(String label, int numberValue) {
         this.label = label;
         this.numberValue = numberValue;
     }

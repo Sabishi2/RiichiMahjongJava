@@ -7,7 +7,7 @@ package org.sabasco.riichimahjong;
 
 import lombok.Getter;
 
-public enum NUMBERS implements TileValueType {
+public enum Numbers implements TileValueType {
     ONE(1),
     TWO(2),
     THREE(3),
@@ -18,23 +18,23 @@ public enum NUMBERS implements TileValueType {
     EIGHT(8),
     NINE(9);
 
-    public static NUMBERS getEnumByNumberValue(int numberValue) {
+    public static Numbers getEnumByNumberValue(int numberValue) {
         return switch(numberValue) {
-            case 1 -> NUMBERS.ONE;
-            case 2 -> NUMBERS.TWO;
-            case 3 -> NUMBERS.THREE;
-            case 4 -> NUMBERS.FOUR;
-            case 5 -> NUMBERS.FIVE;
-            case 6 -> NUMBERS.SIX;
-            case 7 -> NUMBERS.SEVEN;
-            case 8 -> NUMBERS.EIGHT;
-            case 9 -> NUMBERS.NINE;
-            default -> NUMBERS.ONE;
+            case 1 -> Numbers.ONE;
+            case 2 -> Numbers.TWO;
+            case 3 -> Numbers.THREE;
+            case 4 -> Numbers.FOUR;
+            case 5 -> Numbers.FIVE;
+            case 6 -> Numbers.SIX;
+            case 7 -> Numbers.SEVEN;
+            case 8 -> Numbers.EIGHT;
+            case 9 -> Numbers.NINE;
+            default -> Numbers.ONE;
         };
     } 
 
     public boolean isTerminal() {
-        return this.equals(NUMBERS.ONE) || this.equals(NUMBERS.NINE); 
+        return this.equals(Numbers.ONE) || this.equals(Numbers.NINE); 
     }
 
     @Override
@@ -58,7 +58,7 @@ public enum NUMBERS implements TileValueType {
     @Getter
     public final int numberValue;
 
-    NUMBERS(Integer numberValue) {
+    Numbers(Integer numberValue) {
         this.label = numberValue.toString();
         this.numberValue = numberValue;
     }

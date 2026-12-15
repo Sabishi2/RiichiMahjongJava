@@ -7,7 +7,7 @@ package org.sabasco.riichimahjong;
 
 import lombok.Getter;
 
-public enum DRAGONS implements TileValueType {
+public enum Dragons implements TileValueType {
     GREEN("Green", 0),
     WHITE("White", 1),
     RED("Red", 2);
@@ -34,7 +34,7 @@ public enum DRAGONS implements TileValueType {
     public final int numberValue;
 
 
-    DRAGONS(String label, int numberValue) {
+    Dragons(String label, int numberValue) {
         this.label = label;
         this.numberValue = numberValue;
     }

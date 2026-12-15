@@ -43,13 +43,19 @@ public class RiichiMahjongJava {
         // After discarding tile the pipeline
         // Call deck.getWaits() -> getWaits checks tenpai ->  
 
-        // Yaku check for all waits
-        // Get waits first somehow
+        // Yaku handler class?, point handler class?
+        // Player class has yaku handler attached to them.
+        // Yaku handler needs to know: round wind, player wind, if tiles have been called (for nagashi mangan),
+        // if player riichi'd, ippatsu validity, whether tile was tsumo'd or not, if tile is last in live wall,
+        // if Ron was off of added kan, if player just kan'd for rinshan, if riichi was on the first tile, tenhou and chiihou validities
+        // 
 
         // Yaku interface
-        // Contains: Requires menzen(bool) Han amount in menzen(int), Han amount with open hand(int), Description for Yaku(String), 
-        // Maybe an example hand(would have to be a custom class), Method that takes deck and an 
-
+        // Contains: Name(String), Name english(String) Requires menzen(bool), 
+        // Han amount in menzen(int), Han amount with open hand(int), Description for Yaku(String), 
+        // Maybe an example hand(would prob have to be a custom class),
+        // Yaku should be further split into yaku that are based on the tiles in the winning hand
+        // and yaku that are based on other factors
     }
 
     private static List<Tile> useParserAndHandleErrors(String stringToParse) {
@@ -99,7 +105,8 @@ public class RiichiMahjongJava {
     private static List<Tile> parseTilesFromString(String stringToParse) throws IOException{
         /*
             S1-9,M1-9,P1-9,EW,SW,NW,WW,GD,RD,WD
-            Returns tiles with ids spanning from -2 to -2-n
+            Returns tiles with ids spanning from -2 to -2-n, where n is the amount of tiles asked to parse
+            Negative ids are used as positive ids from 0 to 135 are reserved for wall tiles
             Write all the tiles you want in a string with a space in between
             Watch out for leading and trailing spaces, they'll break the method
         */
@@ -113,35 +120,35 @@ public class RiichiMahjongJava {
             switch (curSuit) {
                 case 'S':
                     if(curString.charAt(1) == 'W') {
-                        newTile = new Tile(Suits.WIND, WINDS.SOUTH, id);
+                        newTile = new Tile(Suits.WIND, Winds.SOUTH, id);
                     } else {
-                        newTile = new Tile(Suits.SOU, NUMBERS.getEnumByNumberValue(numberValue), id);
+                        newTile = new Tile(Suits.SOU, Numbers.getEnumByNumberValue(numberValue), id);
                     }
                     break;
                 case 'M':
-                    newTile = new Tile(Suits.MAN, NUMBERS.getEnumByNumberValue(numberValue), id);
+                    newTile = new Tile(Suits.MAN, Numbers.getEnumByNumberValue(numberValue), id);
                     break;
                 case 'P':
-                    newTile = new Tile(Suits.PIN, NUMBERS.getEnumByNumberValue(numberValue), id);
+                    newTile = new Tile(Suits.PIN, Numbers.getEnumByNumberValue(numberValue), id);
                     break;
                 case 'E':
-                    newTile = new Tile(Suits.WIND, WINDS.EAST, id);
+                    newTile = new Tile(Suits.WIND, Winds.EAST, id);
                     break;
                 case 'N':
-                    newTile = new Tile(Suits.WIND, WINDS.NORTH, id);
+                    newTile = new Tile(Suits.WIND, Winds.NORTH, id);
                     break;
                 case 'W':
                     if(curString.charAt(1) == 'W') {
-                        newTile = new Tile(Suits.WIND, WINDS.WEST, id);
+                        newTile = new Tile(Suits.WIND, Winds.WEST, id);
                     } else {
-                        newTile = new Tile(Suits.DRAGON, DRAGONS.WHITE, id);
+                        newTile = new Tile(Suits.DRAGON, Dragons.WHITE, id);
                     }
                     break;
                 case 'G':
-                    newTile = new Tile(Suits.DRAGON, DRAGONS.GREEN, id);
+                    newTile = new Tile(Suits.DRAGON, Dragons.GREEN, id);
                     break;
                 case 'R':
-                    newTile = new Tile(Suits.DRAGON, DRAGONS.RED, id);
+                    newTile = new Tile(Suits.DRAGON, Dragons.RED, id);
                     break;
                 default:
                     throw new IOException("Invalid input " + curString);
